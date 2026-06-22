@@ -1,5 +1,4 @@
 // import
-import path from 'path';
 import { merge } from 'lodash';
 import type MarkdownIt from 'markdown-it/lib';
 import * as wikirefs from 'wikirefs';
@@ -24,7 +23,7 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
   const defaults: WikiRefsOptions = {
     resolveHtmlText: (env: any, fname: string) => fname.replace(/-/g, ' '),
     resolveHtmlHref: (env: any, fname: string) => {
-      const extname: string = wikirefs.isMedia(fname) ? path.extname(fname) : '';
+      const extname: string = wikirefs.isMedia(fname) ? fname.slice(fname.lastIndexOf('.')) : '';
       fname = fname.replace(extname, '');
       return '/' + fname.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + extname;
     },

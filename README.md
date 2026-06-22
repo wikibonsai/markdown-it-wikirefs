@@ -26,7 +26,7 @@ import wikirefs_plugin from 'markdown-it-wikirefs';
 const md = markdownIt();
 const options = {
   resolveHtmlHref: (env: any, fname: string) => {
-    const extname: string = wikirefs.isMedia(fname) ? path.extname(fname) : '';
+    const extname: string = wikirefs.isMedia(fname) ? fname.slice(fname.lastIndexOf('.')) : '';
     fname = fname.replace(extname, '');
     return '/' + fname.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + extname;
   },
@@ -59,7 +59,7 @@ For render output:
 - `resolveEmbedContent`
 
 For `wikiembeds` -- note:
-- [`path.extname(filename)`](https://nodejs.org/api/path.html#pathextnamepath) is used to identify the file extension which determines how the embed should be formatted.
+- The file extension is used to identify how the embed should be formatted (audio, image, video, or markdown).
 - Check for self-references and cycles when defining [`opts.resolveEmbedContent()`](#resolveembedcontent-env-any-fname-string-htext-string--undefined--string--undefined).
 
 For metadata population:

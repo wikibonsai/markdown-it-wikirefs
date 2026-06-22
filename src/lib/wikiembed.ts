@@ -2,7 +2,10 @@ import type MarkdownIt from 'markdown-it';
 import type Token from 'markdown-it/lib/token';
 import type StateInline from 'markdown-it/lib/rules_inline/state_inline';
 
-import path from 'path';
+function extname(fname: string): string {
+  const idx: number = fname.lastIndexOf('.');
+  return idx >= 0 ? fname.slice(idx) : '';
+}
 
 import * as wikirefs from 'wikirefs';
 
@@ -312,8 +315,8 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     if (filename === null) { return 'filename error'; }
     const filenameSlug: string = filename.trim().toLowerCase().replace(/ /g, '-');//.replace(/[^\w-]+/g, '');
     const htmlHref: string | undefined = opts.resolveHtmlHref(env, filename);
-    const mediaExt: string = path.extname(filename).toLowerCase();
-    const mime: string = path.extname(filename).replace('.', '').toLowerCase();
+    const mediaExt: string = extname(filename).toLowerCase();
+    const mime: string = extname(filename).replace('.', '').toLowerCase();
     // render
     if (wikirefs.CONST.EXTS.AUD.has(mediaExt)) {
       token.content = `<span class="${opts.cssNames.embedMedia}" src="${filenameSlug}" alt="${filenameSlug}">\n`;
