@@ -27,7 +27,7 @@
     "test": "nyc mocha"
   },
   "dependencies": {
-    "lodash": "^4.17.21",
+    "defu": "^6.1.7",
     "markdown-it": "^12.3.2",
     "wikirefs": "^0.0.11"
   },
@@ -39,7 +39,6 @@
     "@babel/runtime": "^7.20.1",
     "@rollup/plugin-babel": "^6.0.2",
     "@rollup/plugin-commonjs": "^23.0.2",
-    "@types/lodash": "^4.14.182",
     "@types/markdown-it": "^12.2.3",
     "@types/markdown-it-footnote": "^3.0.0",
     "@types/mocha": "^9.1.1",

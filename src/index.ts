@@ -1,5 +1,5 @@
 // import
-import { merge } from 'lodash';
+import { defu } from 'defu';
 import type MarkdownIt from 'markdown-it/lib';
 import * as wikirefs from 'wikirefs';
 
@@ -71,7 +71,7 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
       errorContent: 'Error: Content not found for ',
     }
   };
-  const fullOpts: WikiRefsOptions = merge(defaults, opts);
+  const fullOpts: WikiRefsOptions = defu(opts, defaults) as WikiRefsOptions;
 
   // by order of execution
   if (fullOpts.prepFile) {
