@@ -10,7 +10,7 @@ import type {
   WikiEmbedsOptions,
 } from './util/types';
 
-import { prep_file } from './lib/prep-file';
+import { prep_file } from './util/prep-file';
 import { wikiattrs } from './lib/wikiattr';
 import { wikilinks } from './lib/wikilink';
 import { wikiembeds } from './lib/wikiembed';

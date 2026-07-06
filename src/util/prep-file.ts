@@ -6,7 +6,7 @@ import type {
   WikiRefsOptions,
   WikiAttrsOptions,
   WikiLinksOptions,
-} from '../util/types';
+} from './types';
 
 
 // perform any file preparations before we do anything --
