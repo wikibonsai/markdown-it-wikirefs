@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-import { merge } from 'lodash';
+import { defu } from 'defu';
 import type MarkdownIt from 'markdown-it';
 
 import type { WikiRefsOptions } from '../../src/util/types';
@@ -24,7 +24,7 @@ function run(contextMsg: string, tests: TestCase[]): void {
       it(desc, () => {
         const mkdn: string = test.mkdn;
         const expdHtml: string = test.html;
-        const testOpts: Partial<WikiRefsOptions> = merge(mockOpts, test.opts);
+        const testOpts: Partial<WikiRefsOptions> = defu(test.opts, mockOpts);
         const md: MarkdownIt = markdown().use(wikirefs_plugin, testOpts);
         const actlHtml: string = md.render(mkdn);
         assert.strictEqual(actlHtml, expdHtml);
@@ -61,7 +61,7 @@ describe('configs', () => {
     run('wikiattrs', [
       {
         descr: 'wikiattr; prefixed',
-        opts: merge(mockOpts, wikiattrOpts),
+        opts: defu(wikiattrOpts, mockOpts),
         mkdn: ':attrtype::[[fname-a]]\n',
         html: '<aside class="attrbox">\n'
             + '<dl>\n'
@@ -74,19 +74,19 @@ describe('configs', () => {
       },
       {
         descr: 'wikilink; typed',
-        opts: merge(mockOpts, wikiattrOpts),
+        opts: defu(wikiattrOpts, mockOpts),
         mkdn: ':linktype::[[fname-a]].',
         html: '<p>:linktype::[[fname-a]].</p>\n',
       },
       {
         descr: 'wikilink; untyped',
-        opts: merge(mockOpts, wikiattrOpts),
+        opts: defu(wikiattrOpts, mockOpts),
         mkdn: '[[fname-a]].',
         html: '<p>[[fname-a]].</p>\n',
       },
       {
         descr: 'wikiembed; mkdn',
-        opts: merge(mockOpts, wikiattrOpts),
+        opts: defu(wikiattrOpts, mockOpts),
         mkdn: '![[fname-a]].',
         html: '<p>![[fname-a]].</p>\n',
       },
@@ -95,25 +95,25 @@ describe('configs', () => {
     run('wikilinks', [
       {
         descr: 'wikiattr; prefixed',
-        opts: merge(mockOpts, wikilinkOpts),
+        opts: defu(wikilinkOpts, mockOpts),
         mkdn: ':attrtype::[[fname-a]]\n',
         html: '<p><a class="wiki link type reftype__attrtype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></p>\n',
       },
       {
         descr: 'wikilink; typed',
-        opts: merge(mockOpts, wikilinkOpts),
+        opts: defu(wikilinkOpts, mockOpts),
         mkdn: ':linktype::[[fname-a]].',
         html: '<p><a class="wiki link type reftype__linktype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
       },
       {
         descr: 'wikilink; untyped',
-        opts: merge(mockOpts, wikilinkOpts),
+        opts: defu(wikilinkOpts, mockOpts),
         mkdn: '[[fname-a]].',
         html: '<p><a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
       },
       {
         descr: 'wikiembed; mkdn',
-        opts: merge(mockOpts, wikilinkOpts),
+        opts: defu(wikilinkOpts, mockOpts),
         mkdn: '![[fname-a]].',
         html: '<p>!<a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
       },
@@ -122,25 +122,25 @@ describe('configs', () => {
     run('wikiembeds', [
       {
         descr: 'wikiattr; prefixed',
-        opts: merge(mockOpts, wikiembedOpts),
+        opts: defu(wikiembedOpts, mockOpts),
         mkdn: ':attrtype::[[fname-a]]\n',
         html: '<p>:attrtype::[[fname-a]]</p>\n',
       },
       {
         descr: 'wikilink; typed',
-        opts: merge(mockOpts, wikiembedOpts),
+        opts: defu(wikiembedOpts, mockOpts),
         mkdn: ':linktype::[[fname-a]].',
         html: '<p>:linktype::[[fname-a]].</p>\n',
       },
       {
         descr: 'wikilink; untyped',
-        opts: merge(mockOpts, wikiembedOpts),
+        opts: defu(wikiembedOpts, mockOpts),
         mkdn: '[[fname-a]].',
         html: '<p>[[fname-a]].</p>\n',
       },
       {
         descr: 'wikiembed; mkdn',
-        opts: merge(mockOpts, wikiembedOpts),
+        opts: defu(wikiembedOpts, mockOpts),
         mkdn: '![[fname-a]].',
         html: '<p>\n'
             + '<p>\n'
