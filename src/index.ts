@@ -43,7 +43,6 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
       // attr
       attrbox: 'attrbox',
       attrItem: 'attr-item',
-      attrboxTitle: 'attrbox-title',
       // embed
       embedWrapper: 'embed-wrapper',
       embedTitle: 'embed-title',
@@ -53,7 +52,6 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
       linkIcon: 'link-icon',
       embedMedia: 'embed-media',
       embedAudio: 'embed-audio',
-      embedDoc: 'embed-doc',
       embedImage: 'embed-image',
       embedVideo: 'embed-video',
     },
