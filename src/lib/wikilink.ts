@@ -152,12 +152,12 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
       // linktype
       if (linktype !== null && linktype !== undefined && linktype.length !== 0) {
         cssClassArray.push(opts.cssNames.type);
-        const linkTypeSlug: string = linktype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+        const linkTypeSlug: string = wikirefs.slugify(linktype);
         cssClassArray.push(opts.cssNames.reftype + linkTypeSlug);
       }
       // doctype
       if (doctype) {
-        const docTypeSlug: string = doctype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+        const docTypeSlug: string = wikirefs.slugify(doctype);
         cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
       }
       const css: string = cssClassArray.join(' ');

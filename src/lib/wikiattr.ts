@@ -261,7 +261,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     // invalid
     if (htmlHref === undefined) {
       const wikitext: string = (filename !== null) ? filename : 'error';
-      return `<dd><a class="${opts.cssNames.attr} ${opts.cssNames.wiki} ${opts.cssNames.invalid}">[[${wikitext}]]</a></dd>\n`;
+      return `<dd><a class="${opts.cssNames.attr} ${opts.cssNames.wiki} ${opts.cssNames.invalid}">${wikirefs.CONST.MARKER.OPEN}${wikitext}${wikirefs.CONST.MARKER.CLOSE}</a></dd>\n`;
     // valid
     } else {
       const attrtype: string | null = token.attrGet('key');
@@ -274,12 +274,12 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
       // 'wiki'
       cssClassArray.push(opts.cssNames.wiki);
       if ((attrtype !== null) && (attrtype !== undefined)) {
-        const attrTypeSlug: string = attrtype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+        const attrTypeSlug: string = wikirefs.slugify(attrtype);
         cssClassArray.push(opts.cssNames.reftype + attrTypeSlug);
       }
       // '<doctype>'
       if ((doctype !== null) && (doctype !== undefined) && (doctype.length !== 0)) {
-        const docTypeSlug: string = doctype.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+        const docTypeSlug: string = wikirefs.slugify(doctype);
         cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
       }
       const css: string = cssClassArray.join(' ');

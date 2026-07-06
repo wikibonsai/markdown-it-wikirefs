@@ -25,7 +25,7 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
     resolveHtmlHref: (env: any, fname: string) => {
       const extname: string = wikirefs.isMedia(fname) ? fname.slice(fname.lastIndexOf('.')) : '';
       fname = fname.replace(extname, '');
-      return '/' + fname.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + extname;
+      return '/' + wikirefs.slugify(fname) + extname;
     },
     resolveEmbedContent: (env: any, fname: string, hText?: string | undefined) => fname + ' content',
     baseUrl: '',
