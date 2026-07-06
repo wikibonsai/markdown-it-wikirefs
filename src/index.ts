@@ -42,6 +42,7 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
       doctype: 'doctype__',
       // attr
       attrbox: 'attrbox',
+      attrItem: 'attr-item',
       attrboxTitle: 'attrbox-title',
       // embed
       embedWrapper: 'embed-wrapper',

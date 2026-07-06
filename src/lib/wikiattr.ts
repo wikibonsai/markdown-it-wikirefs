@@ -242,7 +242,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
       if (tokens[i].type === 'wikiattr_key') { hasPriorKey = true; break; }
       if (tokens[i].type === 'wikiattr_open') { break; }
     }
-    const prefix: string = hasPriorKey ? '</div>\n<div class="attr-item">\n' : '<div class="attr-item">\n';
+    const prefix: string = hasPriorKey ? `</div>\n<div class="${opts.cssNames.attrItem}">\n` : `<div class="${opts.cssNames.attrItem}">\n`;
     return attrtype ? `${prefix}<dt>${attrtype}</dt>\n` : `${prefix}<dt>attrtype error</dt>\n`;
   }
 
