@@ -1,20 +1,13 @@
-import type { TestFileData } from 'wikirefs-spec';
-import { fileDataMap } from 'wikirefs-spec';
-
 import type { WikiRefsOptions } from '../src/util/types';
+import { makeMockOptsForRenderOnly as sharedMockOpts } from 'wikirefs-spec';
 
-// mockOpts
-
+// mockOpts — the render-only resolvers live in wikirefs-spec now (was duplicated
+// per-parser). markdown-it resolvers are env-first, so adapt the shared
+// (filename)-only helper to markdown-it's (env, filename) signature.
 export function makeMockOptsForRenderOnly(): Partial<WikiRefsOptions> {
+  const shared = sharedMockOpts();
   return {
-    // all
-    resolveHtmlText: (env: any, filename: string): (string | undefined) => {
-      const fileItem: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
-      return fileItem?.title?.toLowerCase();
-    },
-    resolveHtmlHref: (env: any, filename: string): (string | undefined) => {
-      const fileItem: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
-      return fileItem?.href;
-    },
+    resolveHtmlText: (_env: any, filename: string): (string | undefined) => shared.resolveHtmlText(filename),
+    resolveHtmlHref: (_env: any, filename: string): (string | undefined) => shared.resolveHtmlHref(filename),
   };
 }
