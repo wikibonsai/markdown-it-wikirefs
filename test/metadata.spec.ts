@@ -4,7 +4,7 @@ import sinon from 'sinon';
 import type MarkdownIt from 'markdown-it';
 
 import markdown from 'markdown-it';
-import wikirefs_plugin from '../../src';
+import wikirefs_plugin from '../src';
 
 let md: MarkdownIt;
 let env: any;

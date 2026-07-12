@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import type MarkdownIt from 'markdown-it';
 import markdown from 'markdown-it';
-import wikirefs_plugin from '../../dist/index.cjs.js';
+import wikirefs_plugin from '../dist/index.cjs.js';
 
 // setup
 

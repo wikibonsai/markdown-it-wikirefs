@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { defu } from 'defu';
 import type MarkdownIt from 'markdown-it';
 
-import type { WikiRefsOptions } from '../../src/util/types';
+import type { WikiRefsOptions } from '../src/util/types';
 
 import markdown from 'markdown-it';
-import wikirefs_plugin from '../../src';
+import wikirefs_plugin from '../src';
 
-import type { TestCase } from '../types';
-import { makeMockOptsForRenderOnly } from '../config';
+import type { TestCase } from './types';
+import { makeMockOptsForRenderOnly } from './config';
 
 
 /* eslint-disable-next-line @typescript-eslint/no-unused-vars */ // env is used by markdown-it internally
