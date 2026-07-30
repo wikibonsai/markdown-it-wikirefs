@@ -158,9 +158,7 @@ export function applyExpectedOverrides(): void {
     // wikiembed footnote: spec has placeholder; supply markdown-it footnote HTML
     if (testcase.descr === 'wikiembed; w/ other mkdn constructs; gfm; footnote') {
       testcase.html =
-            '<p>\n'
-          + '<p>\n'
-          + '<div class="embed-wrapper">\n'
+            '<article class="embed-wrapper">\n'
           + '<div class="embed-title">\n'
           + '<a class="wiki embed" href="/tests/fixtures/embed-doc-mkdn-footnote" data-href="/tests/fixtures/embed-doc-mkdn-footnote">\n'
           + 'embed doc mkdn footnote\n'
@@ -182,15 +180,11 @@ export function applyExpectedOverrides(): void {
           + '</section>\n'
           + '\n'
           + '</div>\n'
-          + '</div>\n'
-          + '</p>\n'
-          + '</p>\n';
+          + '</article>\n';
     }
     if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; gfm; section w/ footnote') {
       testcase.html =
-            '<p>\n'
-          + '<p>\n'
-          + '<div class="embed-wrapper">\n'
+            '<article class="embed-wrapper">\n'
           + '<div class="embed-title">\n'
           + '<a class="wiki embed" href="/tests/fixtures/embed-doc-header-mkdn#footnote" data-href="/tests/fixtures/embed-doc-header-mkdn#footnote">\n'
           + 'embed doc header constructs\n'
@@ -212,9 +206,7 @@ export function applyExpectedOverrides(): void {
           + '</section>\n'
           + '\n'
           + '</div>\n'
-          + '</div>\n'
-          + '</p>\n'
-          + '</p>\n';
+          + '</article>\n';
     }
     // setext header section: we include content under setext h2 (no ATX match); override to match impl
     if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; setext h1 (=)') {

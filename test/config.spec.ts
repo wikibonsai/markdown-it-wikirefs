@@ -141,10 +141,9 @@ describe('configs', () => {
       {
         descr: 'wikiembed; mkdn',
         opts: defu(wikiembedOpts, mockOpts),
+        // a mid-text embed is hoisted to a block article; the trailing '.' becomes a sibling <p>
         mkdn: '![[fname-a]].',
-        html: '<p>\n'
-            + '<p>\n'
-            + '<div class="embed-wrapper">\n'
+        html: '<article class="embed-wrapper">\n'
             + '<div class="embed-title">\n'
             + '<a class="wiki embed" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
             + 'title a\n'
@@ -158,9 +157,8 @@ describe('configs', () => {
             + '<div class="embed-content">\n'
             + 'fname-a content\n'
             + '</div>\n'
-            + '</div>\n'
-            + '</p>\n'
-            + '.</p>\n',
+            + '</article>\n'
+            + '<p>.</p>\n',
       },
     ] as TestCase[]);
 
@@ -230,10 +228,9 @@ describe('configs', () => {
       {
         descr: 'wikiembed; mkdn',
         opts: mockOpts,
+        // a mid-text embed is hoisted to a block article; the trailing '.' becomes a sibling <p>
         mkdn: '![[fname-a]].',
-        html: '<p>\n'
-            + '<p>\n'
-            + '<div class="embed-wrapper">\n'
+        html: '<article class="embed-wrapper">\n'
             + '<div class="embed-title">\n'
             + '<a class="wiki embed doctype__doctype" href="/fname-a" data-href="/fname-a">\n'
             + 'fname a\n'
@@ -247,45 +244,38 @@ describe('configs', () => {
             + '<div class="embed-content">\n'
             + 'fname-a content\n'
             + '</div>\n'
-            + '</div>\n'
-            + '</p>\n'
-            + '.</p>\n',
+            + '</article>\n'
+            + '<p>.</p>\n',
       },
       {
         descr: 'wikiembed; no doctype for media; audio',
         opts: mockOpts,
+        // a mid-text media embed is hoisted to block; the trailing '.' becomes a sibling <p>
         mkdn: '![[audio.mp3]].',
-        html: '<p>\n'
-            + '<p>\n'
-            + '<span class="embed-media" src="audio.mp3" alt="audio.mp3">\n'
+        html: '<figure class="embed-media" src="audio.mp3" alt="audio.mp3">\n'
             + '<audio class="embed-audio" controls type="audio/mp3" src="/audio.mp3"></audio>\n'
-            + '</span>\n'
-            + '</p>\n'
-            + '.</p>\n',
+            + '</figure>\n'
+            + '<p>.</p>\n',
       },
       {
         descr: 'wikiembed; no doctype for media; img',
         opts: mockOpts,
+        // a mid-text media embed is hoisted to block; the trailing '.' becomes a sibling <p>
         mkdn: '![[img.png]].',
-        html: '<p>\n'
-            + '<p>\n'
-            + '<span class="embed-media" src="img.png" alt="img.png">\n'
-            + '<img class="embed-image" src="/img.png">\n'
-            + '</span>\n'
-            + '</p>\n'
-            + '.</p>\n',
+        html: '<figure class="embed-media" src="img.png" alt="img.png">\n'
+            + '<img class="embed-image" src="/img.png" alt="img.png">\n'
+            + '</figure>\n'
+            + '<p>.</p>\n',
       },
       {
         descr: 'wikiembed; no doctype for media; video',
         opts: mockOpts,
+        // a mid-text media embed is hoisted to block; the trailing '.' becomes a sibling <p>
         mkdn: '![[video.mp4]].',
-        html: '<p>\n'
-            + '<p>\n'
-            + '<span class="embed-media" src="video.mp4" alt="video.mp4">\n'
+        html: '<figure class="embed-media" src="video.mp4" alt="video.mp4">\n'
             + '<video class="embed-video" controls type="video/mp4" src="/video.mp4"></video>\n'
-            + '</span>\n'
-            + '</p>\n'
-            + '.</p>\n',
+            + '</figure>\n'
+            + '<p>.</p>\n',
       },
     ] as TestCase[]);
 
