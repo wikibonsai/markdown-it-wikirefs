@@ -404,7 +404,9 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const htmlContent: string | undefined = opts.resolveEmbedContent(env, filename, hText ?? undefined);
     // render
     token.content = htmlContent ? htmlContent : opts.embeds.errorContent + '\'' + filename + '\'';
-    return token.content + '\n';
+    // normalize to exactly one trailing newline (resolved markdown content already ends in
+    // `\n`; a raw sentinel like 'cycle detected' does not) — no spurious blank before </div>.
+    return token.content.replace(/\n+$/, '') + '\n';
   }
 
   /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
