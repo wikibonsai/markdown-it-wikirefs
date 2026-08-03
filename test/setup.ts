@@ -156,7 +156,7 @@ export function applyExpectedOverrides(): void {
       testcase.html = testcase.html.replace('</p>\n\n<h2>', '</p>\n<h2>').replace('</h2>\n\n<p>', '</h2>\n<p>');
     }
     // wikiembed footnote: spec has placeholder; supply markdown-it footnote HTML
-    if (testcase.descr === 'wikiembed; w/ other mkdn constructs; gfm; footnote') {
+    if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; gfm; footnote') {
       testcase.html =
             '<article class="embed-wrapper">\n'
           + '<div class="embed-title">\n'
@@ -181,7 +181,7 @@ export function applyExpectedOverrides(): void {
           + '</div>\n'
           + '</article>\n';
     }
-    if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; gfm; section w/ footnote') {
+    if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote') {
       testcase.html =
             '<article class="embed-wrapper">\n'
           + '<div class="embed-title">\n'
