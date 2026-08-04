@@ -216,7 +216,6 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   // example render output:
   // 
   // <aside class="attrbox">
-  //  <span class="attrbox-title">Attributes</span>
   //    <dl>
   //      <dt>attrtype</dt>
   //        <dd><a class="attr wiki attrtype doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>
