@@ -53,6 +53,7 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
       embedMedia: 'embed-media',
       embedAudio: 'embed-audio',
       embedImage: 'embed-image',
+      embedPDF: 'embed-pdf',
       embedVideo: 'embed-video',
     },
     attrs: {

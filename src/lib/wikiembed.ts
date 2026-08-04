@@ -427,7 +427,7 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     // PDF
     if (mediaExt === wikirefs.CONST.EXTS.PDF) {
       const pdfSrc: string = htmlHref ?? '';
-      content += `<object class="embed-pdf" data="${pdfSrc}" type="application/pdf">\n`;
+      content += `<object class="${opts.cssNames.embedPDF}" data="${pdfSrc}" type="application/pdf">\n`;
       content += `<a href="${pdfSrc}">${filenameSlug}</a>\n`;
       content += `</object>\n`;
     // audio
