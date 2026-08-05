@@ -66,7 +66,7 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const headerText   : string | undefined = match[2];
     const labelText    : string | undefined = match[3];
 
-    let token: Token = state.push('wikiembed_link_inline', '', 0);
+    const token: Token = state.push('wikiembed_link_inline', '', 0);
     token.attrSet('filename', filenameText);
     token.content = matchText;
     if (headerText !== undefined && headerText.length > 0) {
@@ -75,14 +75,9 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     if (labelText !== undefined && labelText.length > 0) {
       token.attrSet('label', labelText);
     }
-    // metadata (syntactically still an embed reference)
-    if (opts.addEmbed) {
-      token = state.push('metadata_wikiembed', '', 0);
-      token.attrSet('filename', filenameText);
-      if (headerText !== undefined && headerText.length > 0) {
-        token.attrSet('header', headerText);
-      }
-    }
+    // metadata is emitted by the core hoist rule (which owns the block article the embed
+    // becomes); emitting it here too would double-fire addEmbed AND leave an orphaned
+    // metadata token that the hoist wraps in a stray <p></p>.
 
     // continue; increment position
     state.pos += matchText.length;
