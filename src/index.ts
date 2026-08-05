@@ -38,6 +38,7 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
       link: 'link',
       type: 'type',
       embed: 'embed',
+      // types
       reftype: 'reftype__',
       doctype: 'doctype__',
       // attr

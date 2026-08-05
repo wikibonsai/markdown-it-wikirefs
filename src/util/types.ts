@@ -10,6 +10,7 @@ export interface OptCssNames {
   link: string;
   type: string;
   embed: string;
+  // types
   reftype: string;
   doctype: string;
   // attr
