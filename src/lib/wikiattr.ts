@@ -242,7 +242,11 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
       if (tokens[i].type === 'wikiattr_open') { break; }
     }
     const prefix: string = hasPriorKey ? `</div>\n<div class="${opts.cssNames.attrItem}">\n` : `<div class="${opts.cssNames.attrItem}">\n`;
-    return attrtype ? `${prefix}<dt>${attrtype}</dt>\n` : `${prefix}<dt>attrtype error</dt>\n`;
+    // the attrtype's class rides the dt (dt = relation color, dd > a = target
+    // color, mirroring the graph) -- see wikirefs-spec
+    return attrtype
+      ? `${prefix}<dt class="${opts.cssNames.reftype + wikirefs.slugify(attrtype)}">${attrtype}</dt>\n`
+      : `${prefix}<dt>attrtype error</dt>\n`;
   }
 
   // attr : val(s) : item(s)
@@ -272,10 +276,8 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
       }
       // 'wiki'
       cssClassArray.push(opts.cssNames.wiki);
-      if ((attrtype !== null) && (attrtype !== undefined)) {
-        const attrTypeSlug: string = wikirefs.slugify(attrtype);
-        cssClassArray.push(opts.cssNames.reftype + attrTypeSlug);
-      }
+      // NO reftype__ here: the attrtype's class lives on the <dt> (see
+      // wikiattr_key) -- attr anchors carry structure + doctype only
       // '<doctype>'
       if ((doctype !== null) && (doctype !== undefined) && (doctype.length !== 0)) {
         const docTypeSlug: string = wikirefs.slugify(doctype);

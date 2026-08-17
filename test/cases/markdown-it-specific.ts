@@ -40,8 +40,8 @@ export const markdownItCases: TestCase[] = [
     html: '<aside class="attrbox">\n'
         + '<dl>\n'
         + '<div class="attr-item">\n'
-        + '<dt>link-type</dt>\n'
-        + '<dd><a class="attr wiki reftype__link-type" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
+        + '<dt class="reftype__link-type">link-type</dt>\n'
+        + '<dd><a class="attr wiki" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
         + '</div>\n'
         + '</dl>\n'
         + '</aside>\n',
@@ -52,8 +52,8 @@ export const markdownItCases: TestCase[] = [
     html: '<aside class="attrbox">\n'
         + '<dl>\n'
         + '<div class="attr-item">\n'
-        + '<dt>link-type-again</dt>\n'
-        + '<dd><a class="attr wiki reftype__link-type-again" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
+        + '<dt class="reftype__link-type-again">link-type-again</dt>\n'
+        + '<dd><a class="attr wiki" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
         + '</div>\n'
         + '</dl>\n'
         + '</aside>\n',
@@ -64,8 +64,8 @@ export const markdownItCases: TestCase[] = [
     html: '<aside class="attrbox">\n'
         + '<dl>\n'
         + '<div class="attr-item">\n'
-        + '<dt>link_type</dt>\n'
-        + '<dd><a class="attr wiki reftype__link_type" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
+        + '<dt class="reftype__link_type">link_type</dt>\n'
+        + '<dd><a class="attr wiki" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
         + '</div>\n'
         + '</dl>\n'
         + '</aside>\n',
@@ -78,8 +78,8 @@ export const markdownItCases: TestCase[] = [
     html: '<aside class="attrbox">\n'
         + '<dl>\n'
         + '<div class="attr-item">\n'
-        + '<dt>link&type</dt>\n'
-        + '<dd><a class="attr wiki reftype__linktype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
+        + '<dt class="reftype__linktype">link&type</dt>\n'
+        + '<dd><a class="attr wiki" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
         + '</div>\n'
         + '</dl>\n'
         + '</aside>\n',
