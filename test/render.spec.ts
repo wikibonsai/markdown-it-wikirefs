@@ -16,7 +16,9 @@ import { buildRenderCtx } from './setup';
 
 // iterate cases, render, assert. getCtx returns the per-test md/env (rebuilt in
 // beforeEach). numbering restarts per run() call (matches the passed set).
-function run(getCtx: () => RenderCtx, contextMsg: string, tests: WikiRefTestCase[]): void {
+// typed over the RENDER-side fields only (descr/mkdn/html) so both spec cases
+// (which also carry the parse-side `data`) and local renderer cases fit.
+function run(getCtx: () => RenderCtx, contextMsg: string, tests: Array<Pick<WikiRefTestCase, 'descr' | 'mkdn' | 'html'>>): void {
   context(contextMsg, () => {
     let i: number = 0;
     for(const test of tests) {
