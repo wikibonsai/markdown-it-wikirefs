@@ -6,11 +6,13 @@ import * as wikirefs from 'wikirefs';
 
 import type { WikiLinksOptions } from '../util/types';
 
+import { WIKI, TYPE } from './const';
+
 
 export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
 
   // rulers
-  md.inline.ruler.after('link', 'wikilink', wikilink);
+  md.inline.ruler.after('link', WIKI.LINK, wikilink);
   // render
   md.renderer.rules.metadata_wikilink = metadata_wikilink;
   md.renderer.rules.wikilink_open     = wikilink_open;
@@ -60,10 +62,10 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     let token: Token;
 
     // open //
-    token = state.push('wikilink_open', 'wikilink', 0);
+    token = state.push('wikilink_open', WIKI.LINK, 0);
     token.attrSet('filename', filenameText);
     if (linkTypeText !== null && linkTypeText !== undefined && linkTypeText.length !== 0) {
-      token.attrSet('linktype', linkTypeText);
+      token.attrSet(TYPE.LINK, linkTypeText);
     }
     if (headerText !== undefined && headerText.length > 0) {
       token.attrSet('header', headerText);
@@ -79,12 +81,12 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     if (labelText) { token.attrSet('label', labelText); }
 
     // close //
-    token = state.push('wikilink_close', 'wikilink', 0);
+    token = state.push('wikilink_close', WIKI.LINK, 0);
 
     // metadata
     if (opts.addLink) {
-      token = state.push('metadata_wikilink', 'wikilink', 0);
-      token.attrSet('linktype', linkTypeText);
+      token = state.push('metadata_wikilink', WIKI.LINK, 0);
+      token.attrSet(TYPE.LINK, linkTypeText);
       token.attrSet('filename', filenameText);
       if (headerText !== undefined && headerText.length > 0) {
         token.attrSet('header', headerText);
@@ -104,7 +106,7 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
     // don't let 'linktype' be 'null' -- untyped wikilinks have empty strings for 'linktype'
-    const linktype: string | null = token.attrGet('linktype') ? token.attrGet('linktype') : '';
+    const linktype: string | null = token.attrGet(TYPE.LINK) ? token.attrGet(TYPE.LINK) : '';
     const filename: string | null = token.attrGet('filename');
     const header: string | null = token.attrGet('header');
     if ((linktype !== null) && (filename !== null) && opts.addLink) {
@@ -130,7 +132,7 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     const invalidOpen: string = `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">`;
     if (token === null) { return invalidOpen; }
     const filename: string | null = token.attrGet('filename');
-    const linktype: string | null = token.attrGet('linktype');
+    const linktype: string | null = token.attrGet(TYPE.LINK);
     const header: string | null = token.attrGet('header');
     if (filename === null) { return invalidOpen; }
     let htmlHref: string | undefined = opts.resolveHtmlHref(env, filename);

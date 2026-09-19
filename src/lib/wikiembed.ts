@@ -12,17 +12,19 @@ import * as wikirefs from 'wikirefs';
 
 import type { WikiEmbedsOptions } from '../util/types';
 
+import { WIKI } from './const';
+
 
 export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
 
   // rulers
 
   // the inline rule runs before 'wikilink' so the leading `!` is consumed here.
-  const wikiLinkRule: any = md.block.ruler.getRules('wikilink');
+  const wikiLinkRule: any = md.block.ruler.getRules(WIKI.LINK);
   if (wikiLinkRule.length === 0) {
-    md.inline.ruler.before('link', 'wikiembed', wikiembed);
+    md.inline.ruler.before('link', WIKI.EMBED, wikiembed);
   } else {
-    md.inline.ruler.before('wikilink', 'wikiembed', wikiembed);
+    md.inline.ruler.before(WIKI.LINK, WIKI.EMBED, wikiembed);
   }
   // core rule: hoist embeds (standalone + mid-text) out of paragraphs to block level
   md.core.ruler.push('wikiembed_hoist', wikiembed_hoist_rule);
@@ -174,55 +176,55 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
         const label: string | null = embedToken.attrGet('label');
         const out: Token[] = [];
         // open
-        const openTok: Token = new state.Token('wikiembed_open', 'wikiembed', 0);
+        const openTok: Token = new state.Token('wikiembed_open', WIKI.EMBED, 0);
         openTok.attrSet('filename', filename);
         if (header) { openTok.attrSet('header', header); }
         out.push(openTok);
         // body
         if (wikirefs.isMedia(filename)) {
-          const mediaTok: Token = new state.Token('wikiembed_content_body_media', 'wikiembed', 0);
+          const mediaTok: Token = new state.Token('wikiembed_content_body_media', WIKI.EMBED, 0);
           mediaTok.attrSet('filename', filename);
           if (header) { mediaTok.attrSet('header', header); }
           if (label) { mediaTok.attrSet('label', label); }
           out.push(mediaTok);
         } else {
           // title
-          const titleOpen: Token = new state.Token('wikiembed_title_open', 'wikiembed', 0);
+          const titleOpen: Token = new state.Token('wikiembed_title_open', WIKI.EMBED, 0);
           out.push(titleOpen);
-          const titleBody: Token = new state.Token('wikiembed_title_body', 'wikiembed', 0);
+          const titleBody: Token = new state.Token('wikiembed_title_body', WIKI.EMBED, 0);
           titleBody.attrSet('filename', filename);
           if (header) { titleBody.attrSet('header', header); }
           out.push(titleBody);
-          const titleClose: Token = new state.Token('wikiembed_title_close', 'wikiembed', 0);
+          const titleClose: Token = new state.Token('wikiembed_title_close', WIKI.EMBED, 0);
           out.push(titleClose);
           // link
-          const linkOpen: Token = new state.Token('wikiembed_link_open', 'wikiembed', 0);
+          const linkOpen: Token = new state.Token('wikiembed_link_open', WIKI.EMBED, 0);
           linkOpen.attrSet('filename', filename);
           if (header) { linkOpen.attrSet('header', header); }
           out.push(linkOpen);
-          const linkBody: Token = new state.Token('wikiembed_link_body', 'wikiembed', 0);
+          const linkBody: Token = new state.Token('wikiembed_link_body', WIKI.EMBED, 0);
           linkBody.attrSet('filename', filename);
           out.push(linkBody);
-          const linkClose: Token = new state.Token('wikiembed_link_close', 'wikiembed', 0);
+          const linkClose: Token = new state.Token('wikiembed_link_close', WIKI.EMBED, 0);
           out.push(linkClose);
           // content
-          const contentOpen: Token = new state.Token('wikiembed_content_open', 'wikiembed', 0);
+          const contentOpen: Token = new state.Token('wikiembed_content_open', WIKI.EMBED, 0);
           out.push(contentOpen);
-          const contentBody: Token = new state.Token('wikiembed_content_body_md', 'wikiembed', 0);
+          const contentBody: Token = new state.Token('wikiembed_content_body_md', WIKI.EMBED, 0);
           contentBody.attrSet('filename', filename);
           if (header) { contentBody.attrSet('header', header); }
           out.push(contentBody);
-          const contentClose: Token = new state.Token('wikiembed_content_close', 'wikiembed', 0);
+          const contentClose: Token = new state.Token('wikiembed_content_close', WIKI.EMBED, 0);
           out.push(contentClose);
         }
         // close
-        const closeTok: Token = new state.Token('wikiembed_close', 'wikiembed', 0);
+        const closeTok: Token = new state.Token('wikiembed_close', WIKI.EMBED, 0);
         closeTok.attrSet('filename', filename);
         if (header) { closeTok.attrSet('header', header); }
         out.push(closeTok);
         // metadata
         if (opts.addEmbed) {
-          const metaTok: Token = new state.Token('metadata_wikiembed', 'wikiembed', 0);
+          const metaTok: Token = new state.Token('metadata_wikiembed', WIKI.EMBED, 0);
           metaTok.attrSet('filename', filename);
           if (header) { metaTok.attrSet('header', header); }
           out.push(metaTok);
