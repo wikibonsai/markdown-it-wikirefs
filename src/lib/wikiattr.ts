@@ -246,8 +246,9 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     const prefix: string = hasPriorKey ? `</div>\n<div class="${opts.cssNames.attrItem}">\n` : `<div class="${opts.cssNames.attrItem}">\n`;
     // the attrtype's class rides the dt (dt = relation color, dd > a = target
     // color, mirroring the graph) -- see wikirefs-spec
+    // note-derived attrtype is escaped at this render boundary.
     return attrtype
-      ? `${prefix}<dt class="${opts.cssNames.reftype + wikirefs.slugify(attrtype)}">${attrtype}</dt>\n`
+      ? `${prefix}<dt class="${opts.cssNames.reftype + wikirefs.slugify(attrtype)}">${wikirefs.escapeHTML(attrtype)}</dt>\n`
       : `${prefix}<dt>attrtype error</dt>\n`;
   }
 
@@ -266,7 +267,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     // invalid
     if (htmlHref === undefined) {
       const wikitext: string = (filename !== null) ? filename : 'error';
-      return `<dd><a class="${opts.cssNames.attr} ${opts.cssNames.wiki} ${opts.cssNames.invalid}">${wikirefs.CONST.MARKER.OPEN}${wikitext}${wikirefs.CONST.MARKER.CLOSE}</a></dd>\n`;
+      return `<dd><a class="${opts.cssNames.attr} ${opts.cssNames.wiki} ${opts.cssNames.invalid}">${wikirefs.escapeHTML(wikirefs.CONST.MARKER.OPEN + wikitext + wikirefs.CONST.MARKER.CLOSE)}</a></dd>\n`;
     // valid
     } else {
       const attrtype: string | null = token.attrGet('key');
@@ -286,7 +287,9 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
         cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
       }
       const css: string = cssClassArray.join(' ');
-      return `<dd><a class="${css}" href="${opts.baseUrl + htmlHref}" data-href="${opts.baseUrl + htmlHref}">${htmlText}</a></dd>\n`;
+      // note-derived href + text -- escape at the render boundary
+      const href: string = wikirefs.escapeHTML(opts.baseUrl + htmlHref);
+      return `<dd><a class="${css}" href="${href}" data-href="${href}">${wikirefs.escapeHTML(htmlText ?? filename)}</a></dd>\n`;
     }
   }
 

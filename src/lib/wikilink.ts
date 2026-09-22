@@ -163,7 +163,9 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
         cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
       }
       const css: string = cssClassArray.join(' ');
-      return `<a class="${css}" href="${opts.baseUrl + htmlHref}" data-href="${opts.baseUrl + htmlHref}">`;
+      // note-derived href lands in an attribute -- escape at the render boundary
+      const href: string = wikirefs.escapeHTML(opts.baseUrl + htmlHref);
+      return `<a class="${css}" href="${href}" data-href="${href}">`;
     }
   }
 
@@ -191,7 +193,9 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
         }
       }
     }
-    return token.content;
+    // anchor text is note-derived (filename / label / resolved title) -- escape
+    // at the render boundary (wikirefs.escapeHTML, the fleet-wide escape)
+    return wikirefs.escapeHTML(token.content);
   }
 
   /* eslint-disable-next-line @typescript-eslint/no-unused-vars */

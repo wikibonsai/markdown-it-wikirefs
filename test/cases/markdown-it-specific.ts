@@ -78,7 +78,7 @@ export const markdownItCases: TestCase[] = [
     html: '<aside class="attrbox">\n'
         + '<dl>\n'
         + '<div class="attr-item">\n'
-        + '<dt class="reftype__linktype">link&type</dt>\n'
+        + '<dt class="reftype__linktype">link&amp;type</dt>\n'
         + '<dd><a class="attr wiki" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
         + '</div>\n'
         + '</dl>\n'
