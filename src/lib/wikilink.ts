@@ -2,6 +2,7 @@ import type MarkdownIt from 'markdown-it';
 import type Token from 'markdown-it/lib/token';
 import type StateInline from 'markdown-it/lib/rules_inline/state_inline';
 
+import { escapeHTML, slugify } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 
 import type { WikiLinksOptions } from '../util/types';
@@ -144,7 +145,7 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     // valid
     } else {
       if (header !== null && header.length > 0) {
-        htmlHref = htmlHref + '#' + wikirefs.slugify(header);
+        htmlHref = htmlHref + '#' + slugify(header);
       }
       // build css string
       const cssClassArray: string[] = [];
@@ -154,17 +155,17 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
       // linktype
       if (linktype !== null && linktype !== undefined && linktype.length !== 0) {
         cssClassArray.push(opts.cssNames.type);
-        const linkTypeSlug: string = wikirefs.slugify(linktype);
+        const linkTypeSlug: string = slugify(linktype);
         cssClassArray.push(opts.cssNames.reftype + linkTypeSlug);
       }
       // doctype
       if (doctype) {
-        const docTypeSlug: string = wikirefs.slugify(doctype);
+        const docTypeSlug: string = slugify(doctype);
         cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
       }
       const css: string = cssClassArray.join(' ');
       // note-derived href lands in an attribute -- escape at the render boundary
-      const href: string = wikirefs.escapeHTML(opts.baseUrl + htmlHref);
+      const href: string = escapeHTML(opts.baseUrl + htmlHref);
       return `<a class="${css}" href="${href}" data-href="${href}">`;
     }
   }
@@ -194,8 +195,8 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
       }
     }
     // anchor text is note-derived (filename / label / resolved title) -- escape
-    // at the render boundary (wikirefs.escapeHTML, the fleet-wide escape)
-    return wikirefs.escapeHTML(token.content);
+    // at the render boundary (escapeHTML, the fleet-wide escape)
+    return escapeHTML(token.content);
   }
 
   /* eslint-disable-next-line @typescript-eslint/no-unused-vars */

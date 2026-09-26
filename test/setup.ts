@@ -13,7 +13,7 @@ import type { TestFileData } from 'wikirefs-spec';
 import { fileDataMap } from 'wikirefs-spec';
 
 import * as wikirefs from 'wikirefs';
-import { getHeaderSection } from 'wikirefs';
+import { getHeaderSection } from '@wikibonsai/twine-utils';
 
 
 // shared render-test setup. wikirefs stands alone here — caml is not co-registered

@@ -3,11 +3,7 @@ import type Token from 'markdown-it/lib/token';
 import type StateInline from 'markdown-it/lib/rules_inline/state_inline';
 import type StateCore from 'markdown-it/lib/rules_core/state_core';
 
-function extname(fname: string): string {
-  const idx: number = fname.lastIndexOf('.');
-  return idx >= 0 ? fname.slice(idx) : '';
-}
-
+import { escapeHTML, extname, slugify } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 
 import type { WikiEmbedsOptions } from '../util/types';
@@ -321,10 +317,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const doctype: string | undefined  = opts.resolveDocType                 ? opts.resolveDocType(env, filename)  : '';
     // render
     if (htmlHref === undefined) {
-      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.embed} ${opts.cssNames.invalid}">\n${wikirefs.escapeHTML(htmlText ?? filename)}\n</a>\n`;
+      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.embed} ${opts.cssNames.invalid}">\n${escapeHTML(htmlText ?? filename)}\n</a>\n`;
     } else {
       if (header !== null && header.length > 0) {
-        htmlHref = htmlHref + '#' + wikirefs.slugify(header);
+        htmlHref = htmlHref + '#' + slugify(header);
       }
       // build css string
       const cssClassArray: string[] = [];
@@ -332,13 +328,13 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
       cssClassArray.push(opts.cssNames.embed);
       // '<doctype>'
       if ((doctype !== null) && (doctype !== undefined) && (doctype.length !== 0)) {
-        const docTypeSlug: string = wikirefs.slugify(doctype);
+        const docTypeSlug: string = slugify(doctype);
         cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
       }
       const css: string = cssClassArray.join(' ');
       // note-derived href + text -- escape at the render boundary
-      const href: string = wikirefs.escapeHTML(opts.baseUrl + htmlHref);
-      return `<a class="${css}" href="${href}" data-href="${href}">\n${wikirefs.escapeHTML(htmlText ?? filename)}\n</a>\n`;
+      const href: string = escapeHTML(opts.baseUrl + htmlHref);
+      return `<a class="${css}" href="${href}" data-href="${href}">\n${escapeHTML(htmlText ?? filename)}\n</a>\n`;
     }
   }
 
@@ -366,9 +362,9 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     // valid
     } else {
       if (header !== null && header.length > 0) {
-        htmlHref = htmlHref + '#' + wikirefs.slugify(header);
+        htmlHref = htmlHref + '#' + slugify(header);
       }
-      const href: string = wikirefs.escapeHTML(opts.baseUrl + htmlHref);
+      const href: string = escapeHTML(opts.baseUrl + htmlHref);
       return `<div class="${opts.cssNames.embedLink}">\n<a class="${opts.cssNames.embedLinkIcon}" href="${href}" data-href="${href}">\n`;
     }
   }
@@ -417,13 +413,13 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const filename: string | null = token.attrGet('filename');
     if (filename === null) { return 'filename error'; }
     // note-derived strings land in attributes/text -- escape at the render boundary
-    const filenameSlug: string = wikirefs.escapeHTML(filename.trim().toLowerCase().replace(/ /g, '-'));
+    const filenameSlug: string = escapeHTML(filename.trim().toLowerCase().replace(/ /g, '-'));
     const rawHref: string | undefined = opts.resolveHtmlHref(env, filename);
-    const htmlHref: string | undefined = (rawHref !== undefined) ? wikirefs.escapeHTML(rawHref) : undefined;
+    const htmlHref: string | undefined = (rawHref !== undefined) ? escapeHTML(rawHref) : undefined;
     const mediaExt: string = extname(filename).toLowerCase();
     const mime: string = extname(filename).replace('.', '').toLowerCase();
     const label: string | null = token.attrGet('label');
-    const caption: string = label ? `<figcaption>${wikirefs.escapeHTML(label)}</figcaption>\n` : '';
+    const caption: string = label ? `<figcaption>${escapeHTML(label)}</figcaption>\n` : '';
     // render: open <figure>
     let content: string = `<figure class="${opts.cssNames.embedMedia}" src="${filenameSlug}" alt="${filenameSlug}">\n`;
     // PDF
@@ -500,22 +496,22 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const doctype: string | undefined  = opts.resolveDocType ? opts.resolveDocType(env, filename) : '';
     // invalid -> raw display (matches wikilink)
     if (htmlHref === undefined) {
-      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">${wikirefs.escapeHTML(token.content)}</a>`;
+      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">${escapeHTML(token.content)}</a>`;
     }
     // valid -> wiki link (fallback; core rule should have hoisted this to block)
     if (header !== null && header.length > 0) {
-      htmlHref = htmlHref + '#' + wikirefs.slugify(header);
+      htmlHref = htmlHref + '#' + slugify(header);
     }
     const cssClassArray: string[] = [];
     cssClassArray.push(opts.cssNames.wiki);
     cssClassArray.push(opts.cssNames.link);
     if ((doctype !== null) && (doctype !== undefined) && (doctype.length !== 0)) {
-      const docTypeSlug: string = wikirefs.slugify(doctype);
+      const docTypeSlug: string = slugify(doctype);
       cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
     }
     const css: string = cssClassArray.join(' ');
     // note-derived href + text -- escape at the render boundary
-    const href: string = wikirefs.escapeHTML(opts.baseUrl + htmlHref);
-    return `<a class="${css}" href="${href}" data-href="${href}">${wikirefs.escapeHTML(htmlText ?? filename)}</a>`;
+    const href: string = escapeHTML(opts.baseUrl + htmlHref);
+    return `<a class="${css}" href="${href}" data-href="${href}">${escapeHTML(htmlText ?? filename)}</a>`;
   }
 };
