@@ -3,7 +3,7 @@ import type Token from 'markdown-it/lib/token';
 import type StateInline from 'markdown-it/lib/rules_inline/state_inline';
 import type StateCore from 'markdown-it/lib/rules_core/state_core';
 
-import { escapeHTML, extname, slugify } from '@wikibonsai/twine-utils';
+import { escapeHTML, extname, slugify, PDF_EXT, AUDIO_EXTS, IMAGE_EXTS, VIDEO_EXTS } from '@wikibonsai/twine-utils';
 import * as wikirefs from 'wikirefs';
 
 import type { WikiEmbedsOptions } from '../util/types';
@@ -423,25 +423,25 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     // render: open <figure>
     let content: string = `<figure class="${opts.cssNames.embedMedia}" src="${filenameSlug}" alt="${filenameSlug}">\n`;
     // PDF
-    if (mediaExt === wikirefs.CONST.EXTS.PDF) {
+    if (mediaExt === PDF_EXT) {
       const pdfSrc: string = htmlHref ?? '';
       content += `<object class="${opts.cssNames.embedPDF}" data="${pdfSrc}" type="application/pdf">\n`;
       content += `<a href="${pdfSrc}">${filenameSlug}</a>\n`;
       content += '</object>\n';
     // audio
-    } else if (wikirefs.CONST.EXTS.AUD.has(mediaExt)) {
+    } else if (AUDIO_EXTS.has(mediaExt)) {
       content += htmlHref ?
         `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}" src="${htmlHref}"></audio>\n`
         :
         `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}"></audio>\n`;
     // image — add alt attribute
-    } else if (wikirefs.CONST.EXTS.IMG.has(mediaExt)) {
+    } else if (IMAGE_EXTS.has(mediaExt)) {
       content += htmlHref ?
         `<img class="${opts.cssNames.embedImage}" src="${htmlHref}" alt="${filenameSlug}">\n`
         :
         `<img class="${opts.cssNames.embedImage}" alt="${filenameSlug}">\n`;
     // video
-    } else if (wikirefs.CONST.EXTS.VID.has(mediaExt)) {
+    } else if (VIDEO_EXTS.has(mediaExt)) {
       content += htmlHref ?
         `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}" src="${htmlHref}"></video>\n`
         :
