@@ -29,8 +29,10 @@
   "dependencies": {
     "@wikibonsai/twine-utils": "^0.0.0",
     "defu": "^6.1.7",
-    "markdown-it": "^12.3.2",
     "@wikibonsai/wikirefs": "^0.0.14"
+  },
+  "peerDependencies": {
+    "markdown-it": "^12.3.2"
   },
   "devDependencies": {
     "@babel/core": "^7.20.2",
@@ -48,8 +50,10 @@
     "@typescript-eslint/eslint-plugin": "^5.42.1",
     "@typescript-eslint/parser": "^5.42.1",
     "@wikibonsai/kernel-contract": "^0.0.1",
+    "@wikibonsai/wikirefs-spec": "^0.0.10-spec",
     "del-cli": "^5.0.0",
     "eslint": "^8.27.0",
+    "markdown-it": "^12.3.2",
     "markdown-it-footnote": "^3.0.3",
     "mocha": "^10.0.0",
     "nyc": "^15.1.0",
@@ -58,8 +62,7 @@
     "rollup-plugin-ts": "^3.0.2",
     "sinon": "^14.0.0",
     "ts-node": "^10.7.0",
-    "typescript": "^4.5.5",
-    "@wikibonsai/wikirefs-spec": "^0.0.10-spec"
+    "typescript": "^4.5.5"
   },
   "keywords": [
     "bidirectional link",
