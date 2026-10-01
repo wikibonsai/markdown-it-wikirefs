@@ -3,7 +3,7 @@ import type Token from 'markdown-it/lib/token';
 import type StateInline from 'markdown-it/lib/rules_inline/state_inline';
 
 import { escapeHTML, slugify } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiLinksOptions } from '../util/types';
 

@@ -4,7 +4,7 @@ import type StateCore from 'markdown-it/lib/rules_core/state_core';
 import type StateBlock from 'markdown-it/lib/rules_block/state_block';
 
 import { escapeHTML, slugify } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { AttrWikiData, WikiAttrsOptions } from '../util/types';
 

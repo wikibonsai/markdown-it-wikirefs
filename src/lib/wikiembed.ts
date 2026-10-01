@@ -4,7 +4,7 @@ import type StateInline from 'markdown-it/lib/rules_inline/state_inline';
 import type StateCore from 'markdown-it/lib/rules_core/state_core';
 
 import { escapeHTML, extname, slugify, PDF_EXT, AUDIO_EXTS, IMAGE_EXTS, VIDEO_EXTS } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiEmbedsOptions } from '../util/types';
 

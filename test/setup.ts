@@ -9,10 +9,10 @@ import type { WikiRefsOptions } from '../src/util/types';
 import type { DeepPartial } from './types';
 import { makeMockOptsForRenderOnly } from './config';
 
-import type { TestFileData } from 'wikirefs-spec';
-import { fileDataMap } from 'wikirefs-spec';
+import type { TestFileData } from '@wikibonsai/wikirefs-spec';
+import { fileDataMap } from '@wikibonsai/wikirefs-spec';
 
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 import { getHeaderSection } from '@wikibonsai/twine-utils';
 
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
-import type { WikiRefTestCase } from 'wikirefs-spec';
-import { wikiRefCases, wikiAttrWithoutCAML } from 'wikirefs-spec';
+import type { WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
+import { wikiRefCases, wikiAttrWithoutCAML } from '@wikibonsai/wikirefs-spec';
 
 import { markdownItCases } from './cases/markdown-it-specific';
 

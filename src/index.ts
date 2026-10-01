@@ -2,7 +2,7 @@
 import { defu } from 'defu';
 import type MarkdownIt from 'markdown-it/lib';
 import { slugify } from '@wikibonsai/twine-utils';
-import * as wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type {
   WikiRefsOptions,
