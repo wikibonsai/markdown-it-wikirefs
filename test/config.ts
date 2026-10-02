@@ -1,5 +1,6 @@
-import type { WikiRefsOptions } from '../src/util/types';
 import { makeMockOptsForRenderOnly as sharedMockOpts } from '@wikibonsai/wikirefs-spec';
+
+import type { WikiRefsOptions } from '../src/util/types';
 
 // mockOpts — the render-only resolvers live in wikirefs-spec now (was duplicated
 // per-parser). markdown-it resolvers are env-first, so adapt the shared

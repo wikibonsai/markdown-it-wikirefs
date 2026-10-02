@@ -1,7 +1,8 @@
 // import
 import { defu } from 'defu';
 import type MarkdownIt from 'markdown-it/lib';
-import { slugify } from '@wikibonsai/twine-utils';
+
+import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type {
@@ -10,7 +11,6 @@ import type {
   WikiLinksOptions,
   WikiEmbedsOptions,
 } from './util/types';
-
 import { prep_file } from './util/prep-file';
 import { wikiattrs } from './lib/wikiattr';
 import { wikilinks } from './lib/wikilink';
@@ -26,7 +26,7 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
     resolveHtmlHref: (env: any, fname: string) => {
       const extname: string = wikirefs.isMedia(fname) ? fname.slice(fname.lastIndexOf('.')) : '';
       fname = fname.replace(extname, '');
-      return '/' + slugify(fname) + extname;
+      return '/' + twine.slugify(fname) + extname;
     },
     resolveEmbedContent: (env: any, fname: string, hText?: string | undefined) => fname + ' content',
     baseUrl: '',

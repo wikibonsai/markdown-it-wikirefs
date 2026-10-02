@@ -3,11 +3,10 @@ import type Token from 'markdown-it/lib/token';
 import type StateCore from 'markdown-it/lib/rules_core/state_core';
 import type StateBlock from 'markdown-it/lib/rules_block/state_block';
 
-import { escapeHTML, slugify } from '@wikibonsai/twine-utils';
+import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { AttrWikiData, WikiAttrsOptions } from '../util/types';
-
 import { WIKI } from './const';
 
 
@@ -249,7 +248,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     // color, mirroring the graph) -- see wikirefs-spec
     // note-derived attrtype is escaped at this render boundary.
     return attrtype
-      ? `${prefix}<dt class="${opts.cssNames.reftype + slugify(attrtype)}">${escapeHTML(attrtype)}</dt>\n`
+      ? `${prefix}<dt class="${opts.cssNames.reftype + twine.slugify(attrtype)}">${twine.escapeHTML(attrtype)}</dt>\n`
       : `${prefix}<dt>attrtype error</dt>\n`;
   }
 
@@ -268,7 +267,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     // invalid
     if (htmlHref === undefined) {
       const wikitext: string = (filename !== null) ? filename : 'error';
-      return `<dd><a class="${opts.cssNames.attr} ${opts.cssNames.wiki} ${opts.cssNames.invalid}">${escapeHTML(wikirefs.CONST.MARKER.OPEN + wikitext + wikirefs.CONST.MARKER.CLOSE)}</a></dd>\n`;
+      return `<dd><a class="${opts.cssNames.attr} ${opts.cssNames.wiki} ${opts.cssNames.invalid}">${twine.escapeHTML(wikirefs.CONST.MARKER.OPEN + wikitext + wikirefs.CONST.MARKER.CLOSE)}</a></dd>\n`;
     // valid
     } else {
       const attrtype: string | null = token.attrGet('key');
@@ -284,13 +283,13 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
       // wikiattr_key) -- attr anchors carry structure + doctype only
       // '<doctype>'
       if ((doctype !== null) && (doctype !== undefined) && (doctype.length !== 0)) {
-        const docTypeSlug: string = slugify(doctype);
+        const docTypeSlug: string = twine.slugify(doctype);
         cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
       }
       const css: string = cssClassArray.join(' ');
       // note-derived href + text -- escape at the render boundary
-      const href: string = escapeHTML(opts.baseUrl + htmlHref);
-      return `<dd><a class="${css}" href="${href}" data-href="${href}">${escapeHTML(htmlText ?? filename)}</a></dd>\n`;
+      const href: string = twine.escapeHTML(opts.baseUrl + htmlHref);
+      return `<dd><a class="${css}" href="${href}" data-href="${href}">${twine.escapeHTML(htmlText ?? filename)}</a></dd>\n`;
     }
   }
 

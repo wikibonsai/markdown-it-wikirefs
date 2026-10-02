@@ -3,11 +3,10 @@ import type Token from 'markdown-it/lib/token';
 import type StateInline from 'markdown-it/lib/rules_inline/state_inline';
 import type StateCore from 'markdown-it/lib/rules_core/state_core';
 
-import { escapeHTML, extname, slugify, PDF_EXT, AUDIO_EXTS, IMAGE_EXTS, VIDEO_EXTS } from '@wikibonsai/twine-utils';
+import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiEmbedsOptions } from '../util/types';
-
 import { WIKI } from './const';
 
 
@@ -317,10 +316,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const doctype: string | undefined  = opts.resolveDocType                 ? opts.resolveDocType(env, filename)  : '';
     // render
     if (htmlHref === undefined) {
-      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.embed} ${opts.cssNames.invalid}">\n${escapeHTML(htmlText ?? filename)}\n</a>\n`;
+      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.embed} ${opts.cssNames.invalid}">\n${twine.escapeHTML(htmlText ?? filename)}\n</a>\n`;
     } else {
       if (header !== null && header.length > 0) {
-        htmlHref = htmlHref + '#' + slugify(header);
+        htmlHref = htmlHref + '#' + twine.slugify(header);
       }
       // build css string
       const cssClassArray: string[] = [];
@@ -328,13 +327,13 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
       cssClassArray.push(opts.cssNames.embed);
       // '<doctype>'
       if ((doctype !== null) && (doctype !== undefined) && (doctype.length !== 0)) {
-        const docTypeSlug: string = slugify(doctype);
+        const docTypeSlug: string = twine.slugify(doctype);
         cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
       }
       const css: string = cssClassArray.join(' ');
       // note-derived href + text -- escape at the render boundary
-      const href: string = escapeHTML(opts.baseUrl + htmlHref);
-      return `<a class="${css}" href="${href}" data-href="${href}">\n${escapeHTML(htmlText ?? filename)}\n</a>\n`;
+      const href: string = twine.escapeHTML(opts.baseUrl + htmlHref);
+      return `<a class="${css}" href="${href}" data-href="${href}">\n${twine.escapeHTML(htmlText ?? filename)}\n</a>\n`;
     }
   }
 
@@ -362,9 +361,9 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     // valid
     } else {
       if (header !== null && header.length > 0) {
-        htmlHref = htmlHref + '#' + slugify(header);
+        htmlHref = htmlHref + '#' + twine.slugify(header);
       }
-      const href: string = escapeHTML(opts.baseUrl + htmlHref);
+      const href: string = twine.escapeHTML(opts.baseUrl + htmlHref);
       return `<div class="${opts.cssNames.embedLink}">\n<a class="${opts.cssNames.embedLinkIcon}" href="${href}" data-href="${href}">\n`;
     }
   }
@@ -413,35 +412,35 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const filename: string | null = token.attrGet('filename');
     if (filename === null) { return 'filename error'; }
     // note-derived strings land in attributes/text -- escape at the render boundary
-    const filenameSlug: string = escapeHTML(filename.trim().toLowerCase().replace(/ /g, '-'));
+    const filenameSlug: string = twine.escapeHTML(filename.trim().toLowerCase().replace(/ /g, '-'));
     const rawHref: string | undefined = opts.resolveHtmlHref(env, filename);
-    const htmlHref: string | undefined = (rawHref !== undefined) ? escapeHTML(rawHref) : undefined;
-    const mediaExt: string = extname(filename).toLowerCase();
-    const mime: string = extname(filename).replace('.', '').toLowerCase();
+    const htmlHref: string | undefined = (rawHref !== undefined) ? twine.escapeHTML(rawHref) : undefined;
+    const mediaExt: string = twine.extname(filename).toLowerCase();
+    const mime: string = twine.extname(filename).replace('.', '').toLowerCase();
     const label: string | null = token.attrGet('label');
-    const caption: string = label ? `<figcaption>${escapeHTML(label)}</figcaption>\n` : '';
+    const caption: string = label ? `<figcaption>${twine.escapeHTML(label)}</figcaption>\n` : '';
     // render: open <figure>
     let content: string = `<figure class="${opts.cssNames.embedMedia}" src="${filenameSlug}" alt="${filenameSlug}">\n`;
     // PDF
-    if (mediaExt === PDF_EXT) {
+    if (mediaExt === twine.PDF_EXT) {
       const pdfSrc: string = htmlHref ?? '';
       content += `<object class="${opts.cssNames.embedPDF}" data="${pdfSrc}" type="application/pdf">\n`;
       content += `<a href="${pdfSrc}">${filenameSlug}</a>\n`;
       content += '</object>\n';
     // audio
-    } else if (AUDIO_EXTS.has(mediaExt)) {
+    } else if (twine.AUDIO_EXTS.has(mediaExt)) {
       content += htmlHref ?
         `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}" src="${htmlHref}"></audio>\n`
         :
         `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}"></audio>\n`;
     // image — add alt attribute
-    } else if (IMAGE_EXTS.has(mediaExt)) {
+    } else if (twine.IMAGE_EXTS.has(mediaExt)) {
       content += htmlHref ?
         `<img class="${opts.cssNames.embedImage}" src="${htmlHref}" alt="${filenameSlug}">\n`
         :
         `<img class="${opts.cssNames.embedImage}" alt="${filenameSlug}">\n`;
     // video
-    } else if (VIDEO_EXTS.has(mediaExt)) {
+    } else if (twine.VIDEO_EXTS.has(mediaExt)) {
       content += htmlHref ?
         `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}" src="${htmlHref}"></video>\n`
         :
@@ -496,22 +495,22 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const doctype: string | undefined  = opts.resolveDocType ? opts.resolveDocType(env, filename) : '';
     // invalid -> raw display (matches wikilink)
     if (htmlHref === undefined) {
-      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">${escapeHTML(token.content)}</a>`;
+      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">${twine.escapeHTML(token.content)}</a>`;
     }
     // valid -> wiki link (fallback; core rule should have hoisted this to block)
     if (header !== null && header.length > 0) {
-      htmlHref = htmlHref + '#' + slugify(header);
+      htmlHref = htmlHref + '#' + twine.slugify(header);
     }
     const cssClassArray: string[] = [];
     cssClassArray.push(opts.cssNames.wiki);
     cssClassArray.push(opts.cssNames.link);
     if ((doctype !== null) && (doctype !== undefined) && (doctype.length !== 0)) {
-      const docTypeSlug: string = slugify(doctype);
+      const docTypeSlug: string = twine.slugify(doctype);
       cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
     }
     const css: string = cssClassArray.join(' ');
     // note-derived href + text -- escape at the render boundary
-    const href: string = escapeHTML(opts.baseUrl + htmlHref);
-    return `<a class="${css}" href="${href}" data-href="${href}">${escapeHTML(htmlText ?? filename)}</a>`;
+    const href: string = twine.escapeHTML(opts.baseUrl + htmlHref);
+    return `<a class="${css}" href="${href}" data-href="${href}">${twine.escapeHTML(htmlText ?? filename)}</a>`;
   }
 };

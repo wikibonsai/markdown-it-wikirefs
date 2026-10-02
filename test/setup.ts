@@ -1,19 +1,17 @@
 import { defu } from 'defu';
 import type MarkdownIt from 'markdown-it';
-
 import markdown from 'markdown-it';
 import footnote from 'markdown-it-footnote';
-import wikirefs_plugin from '../src';
-import type { WikiRefsOptions } from '../src/util/types';
-
-import type { DeepPartial } from './types';
-import { makeMockOptsForRenderOnly } from './config';
 
 import type { TestFileData } from '@wikibonsai/wikirefs-spec';
 import { fileDataMap } from '@wikibonsai/wikirefs-spec';
-
 import * as wikirefs from '@wikibonsai/wikirefs';
-import { getHeaderSection } from '@wikibonsai/twine-utils';
+import * as twine from '@wikibonsai/twine-utils';
+
+import wikirefs_plugin from '../src';
+import type { WikiRefsOptions } from '../src/util/types';
+import type { DeepPartial } from './types';
+import { makeMockOptsForRenderOnly } from './config';
 
 
 // shared render-test setup. wikirefs stands alone here — caml is not co-registered
@@ -55,7 +53,7 @@ export function buildRenderCtx(): RenderCtx {
       const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
       let mkdnContent: string | undefined = fakeFile ? fakeFile.content : undefined;
       if (mkdnContent !== undefined && hText !== undefined && hText.length > 0) {
-        mkdnContent = getHeaderSection(mkdnContent, hText);
+        mkdnContent = twine.getHeaderSection(mkdnContent, hText);
       }
       let htmlContent: string | undefined;
       if (mkdnContent === undefined) {

@@ -4,7 +4,6 @@ import type { WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import { wikiRefCases, wikiAttrWithoutCAML } from '@wikibonsai/wikirefs-spec';
 
 import { markdownItCases } from './cases/markdown-it-specific';
-
 import type { RenderCtx } from './setup';
 import { buildRenderCtx } from './setup';
 

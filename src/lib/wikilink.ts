@@ -2,11 +2,10 @@ import type MarkdownIt from 'markdown-it';
 import type Token from 'markdown-it/lib/token';
 import type StateInline from 'markdown-it/lib/rules_inline/state_inline';
 
-import { escapeHTML, slugify } from '@wikibonsai/twine-utils';
+import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type { WikiLinksOptions } from '../util/types';
-
 import { WIKI, TYPE } from './const';
 
 
@@ -145,7 +144,7 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     // valid
     } else {
       if (header !== null && header.length > 0) {
-        htmlHref = htmlHref + '#' + slugify(header);
+        htmlHref = htmlHref + '#' + twine.slugify(header);
       }
       // build css string
       const cssClassArray: string[] = [];
@@ -155,17 +154,17 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
       // linktype
       if (linktype !== null && linktype !== undefined && linktype.length !== 0) {
         cssClassArray.push(opts.cssNames.type);
-        const linkTypeSlug: string = slugify(linktype);
+        const linkTypeSlug: string = twine.slugify(linktype);
         cssClassArray.push(opts.cssNames.reftype + linkTypeSlug);
       }
       // doctype
       if (doctype) {
-        const docTypeSlug: string = slugify(doctype);
+        const docTypeSlug: string = twine.slugify(doctype);
         cssClassArray.push(opts.cssNames.doctype + docTypeSlug);
       }
       const css: string = cssClassArray.join(' ');
       // note-derived href lands in an attribute -- escape at the render boundary
-      const href: string = escapeHTML(opts.baseUrl + htmlHref);
+      const href: string = twine.escapeHTML(opts.baseUrl + htmlHref);
       return `<a class="${css}" href="${href}" data-href="${href}">`;
     }
   }
@@ -196,7 +195,7 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     }
     // anchor text is note-derived (filename / label / resolved title) -- escape
     // at the render boundary (escapeHTML, the fleet-wide escape)
-    return escapeHTML(token.content);
+    return twine.escapeHTML(token.content);
   }
 
   /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
