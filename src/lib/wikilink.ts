@@ -82,6 +82,11 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
 
     // close //
     token = state.push('wikilink_close', WIKI.LINK, 0);
+    // the invalid-header second anchor renders in wikilink_close — it needs the ref
+    token.attrSet('filename', filenameText);
+    if (headerText !== undefined && headerText.length > 0) {
+      token.attrSet('header', headerText);
+    }
 
     // metadata
     if (opts.addLink) {
@@ -143,7 +148,9 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
       return invalidOpen;
     // valid
     } else {
-      if (header !== null && header.length > 0) {
+      // the file anchor stays fragment-less when the header is invalid — the
+      // second anchor (wikilink_close) carries the full file#fragment href
+      if (header !== null && header.length > 0 && !invalidHeader(env, filename, header)) {
         htmlHref = htmlHref + '#' + twine.slugify(header);
       }
       // build css string
@@ -170,6 +177,15 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
   }
 
   /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
+  // valid file, invalid header: TWO anchors — a fragment-less valid file anchor
+  // (navigate) + an invalid header anchor carrying the full file#fragment href
+  // (the consumer's creation trigger).
+  function invalidHeader(env: any, filename: string | null, header: string | null): boolean {
+    return (filename !== null) && (header !== null) && (header.length > 0)
+      && (opts.resolveMkdnHeader !== undefined)
+      && (opts.resolveMkdnHeader(env, filename, header) === false);
+  }
+
   function wikilink_body(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     // load
     const token: Token | null = tokens[index];
@@ -193,23 +209,22 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
         }
       }
     }
-    // valid file, invalid header: the dead fragment materializes as an invalid
-    // span (a label replaces a healthy link's display, but a dead fragment
-    // still renders after it)
-    const header: string | null = token.attrGet('header');
-    let headerSpan: string = '';
-    if (htmlHref && header !== null && header.length > 0
-      && opts.resolveMkdnHeader && (opts.resolveMkdnHeader(env, filename, header) === false)) {
-      const cssNames: any = opts.cssNames || {};
-      headerSpan = `<span class="${cssNames.wiki || 'wiki'} ${cssNames.header || 'header'} ${cssNames.invalid || 'invalid'}">#${twine.escapeHTML(header)}</span>`;
-    }
     // anchor text is note-derived (filename / label / resolved title) -- escape
     // at the render boundary (escapeHTML, the fleet-wide escape)
-    return twine.escapeHTML(token.content) + headerSpan;
+    return twine.escapeHTML(token.content);
   }
 
   /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function wikilink_close(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
-    return '</a>';
+    const token: Token | null = tokens[index];
+    const filename: string | null = token ? token.attrGet('filename') : null;
+    const header: string | null = token ? token.attrGet('header') : null;
+    if (!invalidHeader(env, filename, header)) { return '</a>'; }
+    const htmlHref: string | undefined = opts.resolveHtmlHref(env, filename as string);
+    if (!htmlHref) { return '</a>'; }
+    const cssNames: any = opts.cssNames || {};
+    const fullHref: string = twine.escapeHTML(opts.baseUrl + htmlHref + '#' + twine.slugify(header as string));
+    return '</a>'
+      + `<a class="${cssNames.wiki || 'wiki'} ${cssNames.header || 'header'} ${cssNames.invalid || 'invalid'}" href="${fullHref}" data-href="${fullHref}">#${twine.escapeHTML(header as string)}</a>`;
   }
 };

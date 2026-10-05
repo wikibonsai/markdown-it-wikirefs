@@ -14,14 +14,14 @@ Note that this plugin only parses the input -- it is up to you to assign appropr
 Install with [npm](https://docs.npmjs.com/cli/v9/commands/npm-install):
 
 ```
-$ npm install markdown-it-wikirefs
+$ npm install @wikibonsai/markdown-it-wikirefs
 ```
 
 ## Use
 
 ```js
 import markdownIt from 'markdown-it';
-import wikirefs_plugin from 'markdown-it-wikirefs';
+import wikirefs_plugin from '@wikibonsai/markdown-it-wikirefs';
 
 const md = markdownIt();
 const options = {
@@ -40,10 +40,10 @@ md.render('[[wikilink]]');
 Require style imports work as well:
 
 ```js
-const wikirefs_plugin = require('markdown-it-wikirefs');
+const wikirefs_plugin = require('@wikibonsai/markdown-it-wikirefs');
 
 // if you encounter issues, try:
-const wikirefs_plugin = require('markdown-it-wikirefs').default;
+const wikirefs_plugin = require('@wikibonsai/markdown-it-wikirefs').default;
 
 ```
 
@@ -156,6 +156,12 @@ A function which takes in markdown-it's `env` var, the filename (`fname`), and o
 A function which takes in markdown-it's `env` var and the `fname` extracted from a wikilink `[[fname]]`. It should return the url of the wikilink-ed file or `undefined` if no such file exists. If no such file exists, the wikilink will render as disabled and marked as invalid. (Relevant file data should be stored in `env`, but if not `fname` can be used to search for the file instead.)
 
 It is recommended to override the default, but there is a default which returns: `'/' + fname.trim().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')`.
+
+### `resolveMkdnHeader?: (env: any, fname: string, header: string) => boolean | undefined`
+
+Answers whether the target file actually contains the markdown heading a `[[fname#header]]` ref points at (match by slug, so `#header-text` and `#Header Text` both resolve). Return `false` for a **valid file, invalid header**: the ref renders as two anchors — a fragment-less valid file anchor plus an `<a class="wiki header invalid">` carrying the full `file#fragment` href (a consumer may intercept it for click-to-create). Return `true` or `undefined` (or omit the option) to render the single valid anchor unchanged — `undefined` means "no index to ask"; never guess invalid.
+
+Default: unset (header existence is never checked).
 
 ### `resolveHtmlText: (env: any, fname: string) => string | undefined`
 
