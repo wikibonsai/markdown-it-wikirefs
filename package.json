@@ -1,5 +1,5 @@
 {
-  "name": "markdown-it-wikirefs",
+  "name": "@wikibonsai/markdown-it-wikirefs",
   "version": "0.0.9",
   "description": "markdown-it plugin to add wikirefs (including [[wikilinks]])",
   "license": "GPL-3.0",
