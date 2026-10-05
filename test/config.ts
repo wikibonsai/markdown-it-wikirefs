@@ -10,5 +10,6 @@ export function makeMockOptsForRenderOnly(): Partial<WikiRefsOptions> {
   return {
     resolveHtmlText: (_env: any, filename: string): (string | undefined) => shared.resolveHtmlText(filename),
     resolveHtmlHref: (_env: any, filename: string): (string | undefined) => shared.resolveHtmlHref(filename),
+    resolveMkdnHeader: (_env: any, filename: string, header: string): (boolean | undefined) => shared.resolveMkdnHeader(filename, header),
   };
 }

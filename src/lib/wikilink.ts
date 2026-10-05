@@ -193,9 +193,19 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
         }
       }
     }
+    // valid file, invalid header: the dead fragment materializes as an invalid
+    // span (a label replaces a healthy link's display, but a dead fragment
+    // still renders after it)
+    const header: string | null = token.attrGet('header');
+    let headerSpan: string = '';
+    if (htmlHref && header !== null && header.length > 0
+      && opts.resolveMkdnHeader && (opts.resolveMkdnHeader(env, filename, header) === false)) {
+      const cssNames: any = opts.cssNames || {};
+      headerSpan = `<span class="${cssNames.wiki || 'wiki'} ${cssNames.header || 'header'} ${cssNames.invalid || 'invalid'}">#${twine.escapeHTML(header)}</span>`;
+    }
     // anchor text is note-derived (filename / label / resolved title) -- escape
     // at the render boundary (escapeHTML, the fleet-wide escape)
-    return twine.escapeHTML(token.content);
+    return twine.escapeHTML(token.content) + headerSpan;
   }
 
   /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
