@@ -28,11 +28,11 @@ export interface RenderCtx {
 // build a wikirefs render pipeline. footnote is loaded for the gfm-footnote fixtures.
 // the embed resolver recursively renders embedded fixture content (with cycle detection
 // + header-section extraction).
-export function buildRenderCtx(): RenderCtx {
+export function buildRenderCtx(ctxOpts?: { docTypes?: boolean }): RenderCtx {
   const env: any = { absPath: '/tests/fixtures/file-with-wikilink.md' };
   let md: MarkdownIt = markdown().use(footnote as any);
   md = md.use(wikirefs_plugin, {
-    ...makeMockOptsForRenderOnly(),
+    ...makeMockOptsForRenderOnly(ctxOpts),
     // todo: 'inCycle'
     // note: it ain't pretty, but it gets the job done...
     resolveEmbedContent: (rEnv: any, filename: string, hText?: string | undefined): (string | undefined) => {

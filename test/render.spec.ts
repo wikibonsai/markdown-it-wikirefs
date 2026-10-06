@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 import type { WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
-import { wikiRefCases, wikiAttrWithoutCAML } from '@wikibonsai/wikirefs-spec';
+import { wikiRefCases, wikiAttrWithoutCAML, wikiDocTypeCases } from '@wikibonsai/wikirefs-spec';
 
 import { markdownItCases } from './cases/markdown-it-specific';
 import type { RenderCtx } from './setup';
@@ -161,24 +161,38 @@ let ctx: RenderCtx;
 
 describe('render', () => {
 
-  before(applyExpectedOverrides);
+  describe('w/out doctypes', () => {
 
-  beforeEach(() => {
-    ctx = buildRenderCtx();
+    before(applyExpectedOverrides);
+
+    beforeEach(() => {
+      ctx = buildRenderCtx();
+    });
+
+    describe('mkdn -> html (wikirefs standalone)', () => {
+
+      run(() => ctx, 'wikirefs-spec', wikiRefCases.filter((testcase: WikiRefTestCase) => {
+        const failingTests: any = [
+          'wikiattr; prefixed; w/ other mkdn constructs; near blockquotes; immediate after',
+          'wikiattr; unprefixed; w/ other mkdn constructs; near blockquotes; immediate after',
+        ];
+        const skipFailing: boolean = !failingTests.some((descr: string) => descr === testcase.descr);
+        return skipFailing;
+      }));
+      run(() => ctx, 'wiki attrs (no caml — wikirefs handles the primitive)', wikiAttrWithoutCAML);
+      run(() => ctx, 'markdown-it specific', markdownItCases);
+
+    });
+
   });
 
-  describe('mkdn -> html (wikirefs standalone)', () => {
+  describe('w/ doctypes', () => {
 
-    run(() => ctx, 'wikirefs-spec', wikiRefCases.filter((testcase: WikiRefTestCase) => {
-      const failingTests: any = [
-        'wikiattr; prefixed; w/ other mkdn constructs; near blockquotes; immediate after',
-        'wikiattr; unprefixed; w/ other mkdn constructs; near blockquotes; immediate after',
-      ];
-      const skipFailing: boolean = !failingTests.some((descr: string) => descr === testcase.descr);
-      return skipFailing;
-    }));
-    run(() => ctx, 'wiki attrs (no caml — wikirefs handles the primitive)', wikiAttrWithoutCAML);
-    run(() => ctx, 'markdown-it specific', markdownItCases);
+    beforeEach(() => {
+      ctx = buildRenderCtx({ docTypes: true });
+    });
+
+    run(() => ctx, 'w/ doctypes', wikiDocTypeCases);
 
   });
 
