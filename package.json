@@ -19,50 +19,32 @@
   "module": "./dist/index.esm.js",
   "browser": "./dist/index.umd.js",
   "scripts": {
-    "build": "rollup -c",
-    "clean": "npx del dist",
+    "build": "rollup -c && tsc -p tsconfig.build.json",
+    "clean": "del dist",
     "rebuild": "yarn clean && yarn build",
-    "lint": "eslint ./src ./test --ext .ts",
+    "lint": "eslint ./src ./test -f ./eslint.formatter.mjs",
+    "format": "eslint --config eslint.config.stylistic.mjs -f ./eslint.format.formatter.mjs ./src ./test",
+    "format:fix": "eslint --config eslint.config.stylistic.mjs -f ./eslint.format.formatter.mjs --fix ./src ./test",
     "pretest": "yarn rebuild",
-    "test": "nyc mocha"
+    "test": "nyc mocha",
+    "ci": "yarn test && yarn lint && yarn format"
   },
   "dependencies": {
     "@wikibonsai/twine-utils": "^0.0.0",
-    "defu": "^6.1.7",
-    "@wikibonsai/wikirefs": "^0.0.14"
+    "@wikibonsai/wikirefs": "^0.0.14",
+    "defu": "^6.1.7"
   },
   "peerDependencies": {
     "markdown-it": "^12.3.2"
   },
   "devDependencies": {
-    "@babel/core": "^7.20.2",
-    "@babel/plugin-transform-runtime": "^7.19.6",
-    "@babel/preset-env": "^7.20.2",
-    "@babel/preset-typescript": "^7.18.6",
-    "@babel/runtime": "^7.20.1",
-    "@rollup/plugin-babel": "^6.0.2",
-    "@rollup/plugin-commonjs": "^23.0.2",
     "@types/markdown-it": "^12.2.3",
     "@types/markdown-it-footnote": "^3.0.0",
-    "@types/mocha": "^9.1.1",
-    "@types/node": "^18.0.0",
-    "@types/sinon": "^10.0.11",
-    "@typescript-eslint/eslint-plugin": "^5.42.1",
-    "@typescript-eslint/parser": "^5.42.1",
-    "@wikibonsai/kernel-contract": "^0.0.1",
-    "@wikibonsai/wikirefs-spec": "^0.0.10-spec",
-    "del-cli": "^5.0.0",
-    "eslint": "^8.27.0",
+    "@wikibonsai/kernel-contract": "portal:../../base/kernel-contract",
+    "@wikibonsai/soil-kit": "portal:../../base/soil-kit",
+    "@wikibonsai/wikirefs-spec": "portal:../../base/wikirefs/spec",
     "markdown-it": "^12.3.2",
-    "markdown-it-footnote": "^3.0.3",
-    "mocha": "^10.0.0",
-    "nyc": "^15.1.0",
-    "prettier": "^2.5.1",
-    "rollup": "2.70.1",
-    "rollup-plugin-ts": "^3.0.2",
-    "sinon": "^14.0.0",
-    "ts-node": "^10.7.0",
-    "typescript": "^4.5.5"
+    "markdown-it-footnote": "^3.0.3"
   },
   "keywords": [
     "bidirectional link",
@@ -89,5 +71,12 @@
     "wikiref",
     "wikirefs",
     "zettelkasten"
-  ]
+  ],
+  "packageManager": "yarn@4.18.1",
+  "types": "./dist/index.d.ts",
+  "resolutions": {
+    "@wikibonsai/twine-utils": "portal:../../base/twine-utils",
+    "@wikibonsai/wikirefs": "portal:../../base/wikirefs",
+    "@wikibonsai/kernel-contract": "portal:../../base/kernel-contract"
+  }
 }
