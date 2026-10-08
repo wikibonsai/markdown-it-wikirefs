@@ -21,7 +21,7 @@ describe('cjs build', () => {
   it('is consumable (ESM import of CJS build) and renders wiki links', () => {
     assert.strictEqual(
       md.render('[[fname-a]]'),
-      '<p><a class="wiki link" href="/fname-a" data-href="/fname-a">fname a</a></p>\n'
+      '<p><a class="wiki link" href="/fname-a" data-href="/fname-a">fname a</a></p>\n',
     );
   });
 

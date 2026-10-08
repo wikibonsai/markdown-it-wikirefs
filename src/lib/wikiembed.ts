@@ -149,7 +149,7 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
         if (first.type === 'text') { first.content = first.content.trimStart(); }
         // check if all content is now empty/whitespace
         const isWhitespace: boolean = trimmed.every(
-          (t: Token) => (t.type === 'text' || t.type === 'softbreak') && t.content.trim() === ''
+          (t: Token) => (t.type === 'text' || t.type === 'softbreak') && t.content.trim() === '',
         );
         if (isWhitespace) { return []; }
         const pOpen: Token = new state.Token('paragraph_open', 'p', 1);

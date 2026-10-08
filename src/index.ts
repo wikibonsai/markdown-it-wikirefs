@@ -70,7 +70,7 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
       enable: true,
       title: 'Embed Content',
       errorContent: 'Error: Content not found for ',
-    }
+    },
   };
   const fullOpts: WikiRefsOptions = defu(opts, defaults) as WikiRefsOptions;
 

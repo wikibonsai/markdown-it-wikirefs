@@ -17,7 +17,7 @@ export const prep_file = (
 ): void => {
 
   // insert the 'prep_file' token after all wikirefs have been tokenized.
-  // this way, when 'prep_file' calls 'unshift' (see above) it will place the 
+  // this way, when 'prep_file' calls 'unshift' (see above) it will place the
   // render rule in front of all other tokens. otherwise, it might get shuffled
   // into an index other than the first one.
   md.core.ruler.push('prep_file', prep_file);

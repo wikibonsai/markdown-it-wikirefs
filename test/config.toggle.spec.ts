@@ -27,7 +27,7 @@ describe('config; construct toggling', () => {
       }
     });
   }
-  
+
   // attrs ON, links/embeds OFF: only the attr line becomes an attrbox; link + embed
   // syntax has no active tokenizer, so it survives verbatim as paragraph text.
   run('wikiattrs only', [

@@ -23,7 +23,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     // the 'attrbox' rule is the midpoint between the parse and render rules.
     md.core.ruler.after('inline', 'wiki_attrbox', wiki_attrbox);
   }
-  // should execute just after 'markdown-it-caml': 
+  // should execute just after 'markdown-it-caml':
   // [ ..., 'hr', 'caml', 'wikiattr', 'list', ... ]
   md.block.ruler.before('list', WIKI.ATTR, wikiattr, { alt: [ 'paragraph', 'reference', 'blockquote', 'list', 'attrs' ] });  // in case bugs show up: [ 'paragraph', 'reference', 'blockquote', 'list' ]
   // render
@@ -73,9 +73,9 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     }
 
     // "Don't run any pairs in validation mode":
-    // 'silent' is used when this rule is being checked against 
-    // in another rule to see whether or not the other rule should 
-    // kick out for this (or some other) one. return 'true' to 
+    // 'silent' is used when this rule is being checked against
+    // in another rule to see whether or not the other rule should
+    // kick out for this (or some other) one. return 'true' to
     // signify that the kick out should happen
     if (silent) {
       return true;
@@ -216,7 +216,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   // render
 
   // example render output:
-  // 
+  //
   // <aside class="attrbox">
   //    <dl>
   //      <dt>attrtype</dt>

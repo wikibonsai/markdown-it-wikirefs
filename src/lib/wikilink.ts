@@ -51,9 +51,9 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     }
 
     // "Don't run any pairs in validation mode":
-    // 'silent' is used when this rule is being checked against 
-    // in another rule to see whether or not the other rule should 
-    // kick out for this (or some other) one. return 'true' to 
+    // 'silent' is used when this rule is being checked against
+    // in another rule to see whether or not the other rule should
+    // kick out for this (or some other) one. return 'true' to
     // signify that the kick out should happen
     if (silent) {
       return false;
@@ -123,11 +123,11 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
   // render
 
   // typed
-  // 
+  //
   // <a class="wiki link type linktype doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
-  // 
+  //
   // untyped
-  // 
+  //
   // <a class="wiki link doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
 
   /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
