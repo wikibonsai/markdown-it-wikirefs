@@ -19,6 +19,7 @@ import { buildRenderCtx } from './setup';
 // (which also carry the parse-side `data`) and local renderer cases fit.
 function run(getCtx: () => RenderCtx, contextMsg: string, tests: Array<Pick<WikiRefTestCase, 'descr' | 'mkdn' | 'html'>>): void {
   context(contextMsg, () => {
+
     let i: number = 0;
     for(const test of tests) {
       const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
@@ -27,6 +28,7 @@ function run(getCtx: () => RenderCtx, contextMsg: string, tests: Array<Pick<Wiki
         assert.strictEqual(md.render(test.mkdn, env), test.html);
       });
     }
+
   });
 }
 

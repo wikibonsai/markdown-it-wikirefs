@@ -8,6 +8,7 @@ describe('config; css class names', () => {
 
   function run(contextMsg: string, tests: TestCase[]): void {
     context(contextMsg, () => {
+
       let i: number = 0;
       for (const test of tests) {
         const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
@@ -16,6 +17,7 @@ describe('config; css class names', () => {
           assert.strictEqual(actlHtml, test.html);
         });
       }
+
     });
   }
 

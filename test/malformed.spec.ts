@@ -28,6 +28,7 @@ interface MalformedCase {
 // (b) typeof result === 'string', (c) each declared passthrough fragment is present.
 function run(getCtx: () => RenderCtx, contextMsg: string, tests: MalformedCase[]): void {
   context(contextMsg, () => {
+
     let i: number = 0;
     for(const test of tests) {
       const desc: string = `[${('00' + (++i)).slice(-3)}] ` + test.descr;
@@ -44,6 +45,7 @@ function run(getCtx: () => RenderCtx, contextMsg: string, tests: MalformedCase[]
         }
       });
     }
+
   });
 }
 
