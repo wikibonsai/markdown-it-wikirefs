@@ -42,7 +42,7 @@
     "@types/markdown-it": "^12.2.3",
     "@types/markdown-it-footnote": "^3.0.0",
     "@wikibonsai/kernel-contract": "portal:../../base/kernel-contract",
-    "@wikibonsai/soil-kit": "portal:../../base/soil-kit",
+    "@wikibonsai/soil-kit": "portal:../../base/soil-kit/ts",
     "@wikibonsai/wikirefs-spec": "portal:../../base/wikirefs/spec",
     "markdown-it": "^12.3.2",
     "markdown-it-footnote": "^3.0.3"
