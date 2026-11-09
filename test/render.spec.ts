@@ -72,7 +72,7 @@ function applyExpectedOverrides(): void {
           + '</section>\n';
         }
         // wikiattrs not allowed inside
-        if (testcase.descr === 'wikiattr; prefixed; w/ other mkdn constructs; nested; gfm; footnote') {
+        if (testcase.descr === 'mixed; fall-through; wikiattr -> wikilink; prefixed; w/ other mkdn constructs; nested; gfm; footnote') {
           testcase.html =
             '<p><sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>\n'
           + '<hr class="footnotes-sep">\n'
@@ -83,7 +83,7 @@ function applyExpectedOverrides(): void {
           + '</ol>\n'
           + '</section>\n';
         }
-        if (testcase.descr === 'wikiattr; unprefixed; w/ other mkdn constructs; nested; gfm; footnote') {
+        if (testcase.descr === 'mixed; fall-through; wikiattr -> wikilink; unprefixed; w/ other mkdn constructs; nested; gfm; footnote') {
           testcase.html =
             '<p><sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>\n'
           + '<hr class="footnotes-sep">\n'
