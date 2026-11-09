@@ -74,8 +74,9 @@ export function buildRenderCtx(ctxOpts?: { docTypes?: boolean }): RenderCtx {
 }
 
 // build a config render pipeline: per-case `extraOpts` layered over the render-only mock
-// base (defu: extraOpts wins). the plugin's default resolveEmbedContent (`${fname} content`)
-// supplies embed bodies, so no recursive resolver is needed for config cases.
+// base (defu: extraOpts wins). the plugin's default resolveEmbedContent (`${fname} content`,
+// or `${fname} content at ${hText}` for a header embed) supplies embed bodies, so no
+// recursive resolver is needed for config cases.
 export function buildMd(extraOpts: DeepPartial<WikiRefsOptions> = {}): (src: string) => string {
   const opts: Partial<WikiRefsOptions> = defu(extraOpts, makeMockOptsForRenderOnly()) as Partial<WikiRefsOptions>;
   const md: MarkdownIt = markdown().use(wikirefs_plugin, opts);
