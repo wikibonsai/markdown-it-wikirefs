@@ -1,7 +1,8 @@
 // note:
 // other tests use the ESM build (index.js).
 // This spec verifies the CJS build is consumable (here via ESM import).
-// True require() consumption is tested by test/require-check.cjs (run as CJS).
+// True require() consumption is tested by test/require-check.mjs, which loads the
+// CJS build through require().
 
 import assert from 'node:assert/strict';
 import type MarkdownIt from 'markdown-it';

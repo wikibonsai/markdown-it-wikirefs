@@ -27,7 +27,7 @@
     "format:fix": "eslint --config eslint.config.stylistic.mjs -f ./eslint.format.formatter.mjs --fix ./src ./test",
     "doc": "doc",
     "pretest": "yarn rebuild",
-    "test": "nyc mocha",
+    "test": "nyc mocha && node test/require-check.mjs",
     "ci": "e=0; yarn test || e=1; yarn lint || e=1; yarn format || e=1; yarn doc || e=1; exit $e"
   },
   "dependencies": {
