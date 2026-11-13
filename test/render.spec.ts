@@ -50,11 +50,15 @@ function applyExpectedOverrides(): void {
         // typed
         if (testcase.descr.includes('; typed;')) {
           testcase.html =
-            '<p>Here is<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup> <a class="wiki link type reftype__linktype1" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n'
+            '<p>Here is<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>'
+              + ' <a class="wiki link type reftype__linktype1" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+              + 'title a</a>.</p>\n'
           + '<hr class="footnotes-sep">\n'
           + '<section class="footnotes">\n'
           + '<ol class="footnotes-list">\n'
-          + '<li id="fn1" class="footnote-item"><p>A footnote with <a class="wiki link type reftype__linktype2" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">title b</a>. <a href="#fnref1" class="footnote-backref">↩︎</a></p>\n'
+          + '<li id="fn1" class="footnote-item"><p>A footnote with <a class="wiki link type reftype__linktype2" '
+          + 'href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">title b</a>. <a href="#fnref1" class="footnote-backref">'
+          + '↩︎</a></p>\n'
           + '</li>\n'
           + '</ol>\n'
           + '</section>\n';
@@ -62,11 +66,13 @@ function applyExpectedOverrides(): void {
         // untyped
         if (testcase.descr.includes('; untyped;')) {
           testcase.html =
-            '<p>Here is<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup> <a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n'
+            '<p>Here is<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>'
+              + ' <a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n'
           + '<hr class="footnotes-sep">\n'
           + '<section class="footnotes">\n'
           + '<ol class="footnotes-list">\n'
-          + '<li id="fn1" class="footnote-item"><p>A footnote with <a class="wiki link" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">title b</a>. <a href="#fnref1" class="footnote-backref">↩︎</a></p>\n'
+          + '<li id="fn1" class="footnote-item"><p>A footnote with <a class="wiki link" href="/tests/fixtures/fname-b" '
+          + 'data-href="/tests/fixtures/fname-b">title b</a>. <a href="#fnref1" class="footnote-backref">↩︎</a></p>\n'
           + '</li>\n'
           + '</ol>\n'
           + '</section>\n';
@@ -78,7 +84,8 @@ function applyExpectedOverrides(): void {
           + '<hr class="footnotes-sep">\n'
           + '<section class="footnotes">\n'
           + '<ol class="footnotes-list">\n'
-          + '<li id="fn1" class="footnote-item"><p><a class="wiki link type reftype__attrtype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a> <a href="#fnref1" class="footnote-backref">↩︎</a></p>\n'
+          + '<li id="fn1" class="footnote-item"><p><a class="wiki link type reftype__attrtype" href="/tests/fixtures/fname-a" '
+          + 'data-href="/tests/fixtures/fname-a">title a</a> <a href="#fnref1" class="footnote-backref">↩︎</a></p>\n'
           + '</li>\n'
           + '</ol>\n'
           + '</section>\n';
@@ -89,7 +96,8 @@ function applyExpectedOverrides(): void {
           + '<hr class="footnotes-sep">\n'
           + '<section class="footnotes">\n'
           + '<ol class="footnotes-list">\n'
-          + '<li id="fn1" class="footnote-item"><p>attrtype::<a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a> <a href="#fnref1" class="footnote-backref">↩︎</a></p>\n'
+          + '<li id="fn1" class="footnote-item"><p>attrtype::<a class="wiki link" href="/tests/fixtures/fname-a" '
+          + 'data-href="/tests/fixtures/fname-a">title a</a> <a href="#fnref1" class="footnote-backref">↩︎</a></p>\n'
           + '</li>\n'
           + '</ol>\n'
           + '</section>\n';
@@ -130,12 +138,14 @@ function applyExpectedOverrides(): void {
       testcase.html =
             '<article class="embed-wrapper">\n'
           + '<div class="embed-title">\n'
-          + '<a class="wiki embed" href="/tests/fixtures/doc-w-mkdn-constructs#footnote" data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">\n'
+          + '<a class="wiki embed" href="/tests/fixtures/doc-w-mkdn-constructs#footnote" '
+          + 'data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">\n'
           + 'document with markdown constructs\n'
           + '</a>\n'
           + '</div>\n'
           + '<div class="embed-link">\n'
-          + '<a class="embed-link-icon" href="/tests/fixtures/doc-w-mkdn-constructs#footnote" data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">\n'
+          + '<a class="embed-link-icon" href="/tests/fixtures/doc-w-mkdn-constructs#footnote" '
+          + 'data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">\n'
           + '<i class="link-icon"></i>\n'
           + '</a>\n'
           + '</div>\n'
@@ -153,7 +163,10 @@ function applyExpectedOverrides(): void {
     }
     // setext header section: we include content under setext h2 (no ATX match); override to match impl
     if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; setext h1 (=)') {
-      testcase.html = testcase.html.replace('<p>body for setext h1.</p>\n\n</div>', '<p>body for setext h1.</p>\n<h2>Setext H2</h2>\n<p>body for setext h2.</p>\n\n</div>');
+      testcase.html = testcase.html.replace(
+        '<p>body for setext h1.</p>\n\n</div>',
+        '<p>body for setext h1.</p>\n<h2>Setext H2</h2>\n<p>body for setext h2.</p>\n\n</div>',
+      );
     }
   });
 }

@@ -71,7 +71,8 @@ describe('config; css class names', () => {
       descr: 'type',
       opts: { cssNames: { type: 'custom-type' } },
       mkdn: ':linktype1::[[fname-a]].',
-      html: '<p><a class="wiki link custom-type reftype__linktype1" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
+      html: '<p><a class="wiki link custom-type reftype__linktype1" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+        + 'title a</a>.</p>\n',
     },
     {
       descr: 'embed',

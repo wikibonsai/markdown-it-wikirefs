@@ -16,7 +16,8 @@ export const markdownItCases: TestCase[] = [
   {
     descr: 'markdown-it-specific; wikilink; typed; w/ stop chars; kebab-case; multi',
     mkdn: ':link-type-again::[[fname-a]].',
-    html: '<p><a class="wiki link type reftype__link-type-again" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
+    html: '<p><a class="wiki link type reftype__link-type-again" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+      + 'title a</a>.</p>\n',
   },
   {
     descr: 'markdown-it-specific; wikilink; typed; w/ stop chars; snake_case',
@@ -31,7 +32,8 @@ export const markdownItCases: TestCase[] = [
   {
     descr: 'markdown-it-specific; wikilink; typed; labelled w/ [single brackets]',
     mkdn: ':link-type::[[fname-a|[bracketted] label txt]].',
-    html: '<p><a class="wiki link type reftype__link-type" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">[bracketted] label txt</a>.</p>\n',
+    html: '<p><a class="wiki link type reftype__link-type" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+      + '[bracketted] label txt</a>.</p>\n',
   },
   // stop char; wikiattr
   {
@@ -98,6 +100,7 @@ export const markdownItCases: TestCase[] = [
   {
     descr: 'markdown-it-specific; found bugs; typed wikilink between newlines and other chars',
     mkdn: 'some text\n:something::[[fname-a]] and...\n',
-    html: '<p>some text\n<a class="wiki link type reftype__something" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a> and...</p>\n',
+    html: '<p>some text\n<a class="wiki link type reftype__something" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">'
+      + 'title a</a> and...</p>\n',
   },
 ];
