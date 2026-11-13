@@ -25,7 +25,9 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   }
   // should execute just after 'markdown-it-caml':
   // [ ..., 'hr', 'caml', 'wikiattr', 'list', ... ]
-  md.block.ruler.before('list', WIKI.ATTR, wikiattr, { alt: [ 'paragraph', 'reference', 'blockquote', 'list', 'attrs' ] });  // in case bugs show up: [ 'paragraph', 'reference', 'blockquote', 'list' ]
+  md.block.ruler.before('list', WIKI.ATTR, wikiattr, {
+    alt: [ 'paragraph', 'reference', 'blockquote', 'list', 'attrs' ],  // in case bugs show up: [ 'paragraph', 'reference', 'blockquote', 'list' ]
+  });
   // render
   md.renderer.rules.metadata_wikiattr = metadata_wikiattr;
   md.renderer.rules.wikiattr_open     = wikiattr_open;
@@ -164,7 +166,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
 
     // open //
 
-    const tokOpen = new state.Token('wikiattr_open', '', 0);
+    const tokOpen: Token = new state.Token('wikiattr_open', '', 0);
     // tokOpen.map = [startLine, iterLine];
     tokens.push(tokOpen);
 
@@ -172,7 +174,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
 
     for (const attrtype in state.env.attrs) {
       // key / attrtype
-      const tokType = new state.Token('wikiattr_key', '', 0);
+      const tokType: Token = new state.Token('wikiattr_key', '', 0);
       tokType.attrSet('key', attrtype);
       tokens.push(tokType);
       // values / items
@@ -190,7 +192,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
 
     // close //
 
-    const tokClose = new state.Token('wikiattr_close', '', 0);
+    const tokClose: Token = new state.Token('wikiattr_close', '', 0);
     tokens.push(tokClose);
 
     // add infobox to **front** of token stream
@@ -238,8 +240,8 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     const token: Token = tokens[index];
     const attrtype: string | null = token.attrGet('key');
     // Check if there's a previous wikiattr_key (meaning we need to close the previous group div)
-    let hasPriorKey = false;
-    for (let i = index - 1; i >= 0; i--) {
+    let hasPriorKey: boolean = false;
+    for (let i: number = index - 1; i >= 0; i--) {
       if (tokens[i].type === 'wikiattr_key') { hasPriorKey = true; break; }
       if (tokens[i].type === 'wikiattr_open') { break; }
     }
@@ -267,7 +269,8 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     // invalid
     if (htmlHref === undefined) {
       const wikitext: string = (filename !== null) ? filename : 'error';
-      return `<dd><a class="${opts.cssNames.attr} ${opts.cssNames.wiki} ${opts.cssNames.invalid}">${twine.escapeHTML(wikirefs.CONST.MARKER.OPEN + wikitext + wikirefs.CONST.MARKER.CLOSE)}</a></dd>\n`;
+      return `<dd><a class="${opts.cssNames.attr} ${opts.cssNames.wiki} ${opts.cssNames.invalid}">`
+        + `${twine.escapeHTML(wikirefs.CONST.MARKER.OPEN + wikitext + wikirefs.CONST.MARKER.CLOSE)}</a></dd>\n`;
     // valid
     } else {
       const attrtype: string | null = token.attrGet('key');

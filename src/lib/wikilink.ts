@@ -225,6 +225,7 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     const cssNames: any = opts.cssNames || {};
     const fullHref: string = twine.escapeHTML(opts.baseUrl + htmlHref + '#' + twine.slugify(header as string));
     return '</a>'
-      + `<a class="${cssNames.wiki || 'wiki'} ${cssNames.header || 'header'} ${cssNames.invalid || 'invalid'}" href="${fullHref}" data-href="${fullHref}">#${twine.escapeHTML(header as string)}</a>`;
+      + `<a class="${cssNames.wiki || 'wiki'} ${cssNames.header || 'header'} ${cssNames.invalid || 'invalid'}"`
+      + ` href="${fullHref}" data-href="${fullHref}">#${twine.escapeHTML(header as string)}</a>`;
   }
 };

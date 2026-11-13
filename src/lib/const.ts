@@ -4,12 +4,12 @@
 // test/kernel-alignment (kernel-contract = devDep only) asserts these align with the
 // kernel spec.
 
-export const WIKI = {
+export const WIKI: { readonly ATTR: 'wikiattr'; readonly LINK: 'wikilink'; readonly EMBED: 'wikiembed' } = {
   ATTR  : 'wikiattr',
   LINK  : 'wikilink',
   EMBED : 'wikiembed',
-} as const;
+};
 
-export const TYPE = {
+export const TYPE: { readonly LINK: 'linktype' } = {
   LINK : 'linktype',
-} as const;
+};

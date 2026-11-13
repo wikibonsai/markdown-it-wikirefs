@@ -489,7 +489,6 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const filename: string | null = token.attrGet('filename');
     if (filename === null) { return 'filename error'; }
     const header: string | null = token.attrGet('header');
-    const label: string | null = token.attrGet('label');
     let htmlHref: string | undefined = opts.resolveHtmlHref(env, filename);
     const htmlText: string | undefined = opts.resolveHtmlText(env, filename) ? opts.resolveHtmlText(env, filename) : filename;
     const doctype: string | undefined  = opts.resolveDocType ? opts.resolveDocType(env, filename) : '';
