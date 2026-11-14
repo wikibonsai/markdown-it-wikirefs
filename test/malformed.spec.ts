@@ -96,7 +96,13 @@ const malformedCases: MalformedCase[] = [
   },
   {
     descr: 'mixed; interrupted syntax mid-document; no crash',
-    mkdn: 'a valid line of prose\n\nleft open [[\n\n:attrtype::\n\ntrailing prose\n',
+    mkdn: 'a valid line of prose\n'
+        + '\n'
+        + 'left open [[\n'
+        + '\n'
+        + ':attrtype::\n'
+        + '\n'
+        + 'trailing prose\n',
     passthrough: ['a valid line of prose', '[[', ':attrtype::', 'trailing prose'],
   },
 ];

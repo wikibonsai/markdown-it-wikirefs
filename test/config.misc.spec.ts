@@ -18,20 +18,20 @@ describe('config; misc', () => {
     assert.strictEqual(calls.length, 1);
     assert.strictEqual(actlHtml,
       '<article class="embed-wrapper">\n'
-      + '<div class="embed-title">\n'
-      + '<a class="wiki embed" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
-      + 'title a\n'
-      + '</a>\n'
-      + '</div>\n'
-      + '<div class="embed-link">\n'
-      + '<a class="embed-link-icon" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
-      + '<i class="link-icon"></i>\n'
-      + '</a>\n'
-      + '</div>\n'
-      + '<div class="embed-content">\n'
-      + 'fname-a content\n'
-      + '</div>\n'
-      + '</article>\n');
+    +   '<div class="embed-title">\n'
+    +     '<a class="wiki embed" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
+    +       'title a\n'
+    +     '</a>\n'
+    +   '</div>\n'
+    +   '<div class="embed-link">\n'
+    +     '<a class="embed-link-icon" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
+    +       '<i class="link-icon"></i>\n'
+    +     '</a>\n'
+    +   '</div>\n'
+    +   '<div class="embed-content">\n'
+    +     'fname-a content\n'
+    +   '</div>\n'
+    + '</article>\n');
   });
 
   // attrs enabled but render:false — the attr line is still consumed (stripped from the
@@ -49,20 +49,20 @@ describe('config; misc', () => {
     })('![[fname-a]]\n');
     assert.strictEqual(actlHtml,
       '<article class="embed-wrapper">\n'
-      + '<div class="embed-title">\n'
-      + '<a class="wiki embed" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
-      + 'title a\n'
-      + '</a>\n'
-      + '</div>\n'
-      + '<div class="embed-link">\n'
-      + '<a class="embed-link-icon" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
-      + '<i class="link-icon"></i>\n'
-      + '</a>\n'
-      + '</div>\n'
-      + '<div class="embed-content">\n'
-      + 'Custom Error Content\'fname-a\'\n'
-      + '</div>\n'
-      + '</article>\n');
+    +   '<div class="embed-title">\n'
+    +     '<a class="wiki embed" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
+    +       'title a\n'
+    +     '</a>\n'
+    +   '</div>\n'
+    +   '<div class="embed-link">\n'
+    +     '<a class="embed-link-icon" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
+    +       '<i class="link-icon"></i>\n'
+    +     '</a>\n'
+    +   '</div>\n'
+    +   '<div class="embed-content">\n'
+    +     'Custom Error Content\'fname-a\'\n'
+    +   '</div>\n'
+    + '</article>\n');
   });
 
 });

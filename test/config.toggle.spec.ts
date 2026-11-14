@@ -38,12 +38,12 @@ describe('config; construct toggling', () => {
       opts: wikiattrOnly,
       mkdn: ':attrtype::[[fname-a]]\n',
       html: '<aside class="attrbox">\n'
-          + '<dl>\n'
-          + '<div class="attr-item">\n'
-          + '<dt class="reftype__attrtype">attrtype</dt>\n'
-          + '<dd><a class="attr wiki" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
-          + '</div>\n'
-          + '</dl>\n'
+          +   '<dl>\n'
+          +     '<div class="attr-item">\n'
+          +       '<dt class="reftype__attrtype">attrtype</dt>\n'
+          +       '<dd><a class="attr wiki" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>\n'
+          +     '</div>\n'
+          +   '</dl>\n'
           + '</aside>\n',
     },
     {
@@ -122,19 +122,19 @@ describe('config; construct toggling', () => {
       opts: wikiembedOnly,
       mkdn: '![[fname-a]].',
       html: '<article class="embed-wrapper">\n'
-          + '<div class="embed-title">\n'
-          + '<a class="wiki embed" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
-          + 'title a\n'
-          + '</a>\n'
-          + '</div>\n'
-          + '<div class="embed-link">\n'
-          + '<a class="embed-link-icon" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
-          + '<i class="link-icon"></i>\n'
-          + '</a>\n'
-          + '</div>\n'
-          + '<div class="embed-content">\n'
-          + 'fname-a content\n'
-          + '</div>\n'
+          +   '<div class="embed-title">\n'
+          +     '<a class="wiki embed" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
+          +       'title a\n'
+          +     '</a>\n'
+          +   '</div>\n'
+          +   '<div class="embed-link">\n'
+          +     '<a class="embed-link-icon" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">\n'
+          +       '<i class="link-icon"></i>\n'
+          +     '</a>\n'
+          +   '</div>\n'
+          +   '<div class="embed-content">\n'
+          +     'fname-a content\n'
+          +   '</div>\n'
           + '</article>\n'
           + '<p>.</p>\n',
     },
