@@ -1,7 +1,9 @@
+/** Option types for the wikirefs plugin and its per-kind sub-plugins. */
+
 import type MarkdownIt from 'markdown-it/lib';
 
 
-export interface OptCssNames {
+interface OptCssNames {
   // ref (all); 'a' html tag
   wiki: string;
   invalid: string;
@@ -32,17 +34,17 @@ export interface OptCssNames {
   embedVideo: string;
 }
 
-export interface OptAttr {
+interface OptAttr {
   enable: boolean;
   render: boolean;
   title: string;
 }
 
-export interface OptLink {
+interface OptLink {
   enable: boolean;
 }
 
-export interface OptEmbed {
+interface OptEmbed {
   enable: boolean;
   title: string;
   errorContent: string;
@@ -125,9 +127,4 @@ export interface WikiEmbedsOptions extends MarkdownIt.Options {
   cssNames: OptCssNames;
   // wiki kind options
   embeds: OptEmbed;
-}
-
-export interface AttrWikiData {
-  type: 'wiki';
-  filename: string;
 }

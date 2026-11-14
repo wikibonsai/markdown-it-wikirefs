@@ -6,10 +6,18 @@ import type StateBlock from 'markdown-it/lib/rules_block/state_block';
 import * as twine from '@wikibonsai/twine-utils';
 import * as wikirefs from '@wikibonsai/wikirefs';
 
-import type { AttrWikiData, WikiAttrsOptions } from '../util/types';
+import type { WikiAttrsOptions } from '../util/types';
 import { WIKI } from './const';
 
 
+// a wiki-valued attr as it lands in env.attrs
+interface AttrWikiData {
+  type: 'wiki';
+  filename: string;
+}
+
+
+/** Registers the wikiattr block rule and its attrbox renderers. */
 export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
 
   // rulers
