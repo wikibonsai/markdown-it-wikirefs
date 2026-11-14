@@ -243,23 +243,9 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
 
   // render
 
-  // note (markdown) embeds -> a self-contained BLOCK:
-  //
-  // <article class="embed-wrapper">
-  //   <div class="embed-title">
-  //     <a class="wiki embed doctype" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">
-  //       embedded document
-  //     </a>
-  //   </div>
-  //   <div class="embed-link">
-  //     <a class="embed-link-icon" href="/tests/fixtures/embed-doc" data-href="/tests/fixtures/embed-doc">
-  //       <i class="link-icon"></i>
-  //     </a>
-  //   </div>
-  //   <div class="embed-content">
-  //     <p>Here is some content.</p>
-  //   </div>
-  // </article>
+  // note (markdown) embeds -> a self-contained <article class="embed-wrapper"> block
+  // holding a title, a link icon, and the embedded content; the full shape is
+  // pinned in wikirefs-spec (cases/wikiembed-mkdn.ts)
 
   // media embeds (audio, img, video) -> a block <figure>:
   //
@@ -267,7 +253,6 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   //   <audio class="embed-audio" controls type="audio/mp3" src="/tests/fixtures/audio.mp3"></audio>
   // </figure>
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function metadata_wikiembed(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
@@ -303,7 +288,6 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     return `<div class="${opts.cssNames.embedTitle}">\n`;
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function wikiembed_title_body(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     // load
     const token: Token | null = tokens[index];
@@ -344,7 +328,6 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
 
   // link
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function wikiembed_link_open(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     // load
     const token: Token | null = tokens[index];
@@ -388,7 +371,6 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     return `<div class="${opts.cssNames.embedContent}">\n`;
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function wikiembed_content_body_md(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     // load
     const token: Token | null = tokens[index];
@@ -404,7 +386,6 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     return token.content.replace(/\n+$/, '') + '\n';
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function wikiembed_content_body_media(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     // load
     const token: Token | null = tokens[index];
@@ -479,7 +460,6 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   // mid-text embed -> hoisted to block article by core rule; this renderer is a
   // fallback that should not be reached in normal flow.
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function wikiembed_link_inline(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     // This token is consumed by the core hoist rule before rendering; if we end up
     // here it means the embed appears outside a paragraph (e.g. already rendered by

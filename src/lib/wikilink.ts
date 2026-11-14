@@ -106,7 +106,6 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
 
   // render
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function metadata_wikilink(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
@@ -130,7 +129,6 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
   //
   // <a class="wiki link doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function wikilink_open(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     // load
     const token: Token | null = tokens[index];
@@ -176,7 +174,6 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     }
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   // valid file, invalid header: TWO anchors — a fragment-less valid file anchor
   // (navigate) + an invalid header anchor carrying the full file#fragment href
   // (the consumer's creation trigger).
@@ -214,7 +211,6 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     return twine.escapeHTML(token.content);
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function wikilink_close(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     const token: Token | null = tokens[index];
     const filename: string | null = token ? token.attrGet('filename') : null;

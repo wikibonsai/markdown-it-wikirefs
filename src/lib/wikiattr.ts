@@ -40,19 +40,18 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   function wikiattr(state: StateBlock, startLine: number, endLine: number, silent: boolean): boolean {
     // return false cases //
 
-    ////
     // skip indented code blocks
     // from: https://github.com/markdown-it/markdown-it/blob/df4607f1d4d4be7fdc32e71c04109aea8cc373fa/lib/rules_block/list.js#L132
     // if it's indented more than 3 spaces, it should be a code block
     if (state.sCount[startLine] - state.blkIndent >= 4) { return false; }
-    ////
+
     // 'wikiattrs' must be at the top-most-level
     // todo: how to interrupt?
     // !('list' | 'blockquote' | 'reference' | 'footnote')
     if ((state.parentType !== 'root') && (state.parentType !== 'paragraph')) {
       return false;
     }
-    ////
+
     // check for matches
     // 'bMarks' = beginning of line markers
     // 'eMarks' = end of line markers
@@ -201,7 +200,6 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
 
   // tokens
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function metadata_wikiattr(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     const token: Token = tokens[index];
     const attrtype: string | null = token.attrGet('key');
@@ -255,7 +253,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   }
 
   // attr : val(s) : item(s)
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
+
   function wikiattr_val(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     // load
     const token: Token = tokens[index];
@@ -296,7 +294,6 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     }
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   function wikiattr_close(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
     delete env.cur_attr_type;
     return '</div>\n</dl>\n</aside>\n';
