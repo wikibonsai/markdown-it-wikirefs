@@ -10,6 +10,7 @@ import type { WikiEmbedsOptions } from '../util/types';
 import { WIKI } from './const';
 
 
+/** Registers the wikiembed rules and their embed renderers (note and media). */
 export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
 
   // rulers

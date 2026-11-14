@@ -1,8 +1,9 @@
-// markdown-it-wikirefs' OWN vocab consts (markdown-it rule names / token tags + the
-// 'linktype' token attr key; decorated token types like 'wikilink_open' re-spell these
-// stems). Kept local so this package needs no runtime dep on kernel-contract --
-// test/kernel-alignment (kernel-contract = devDep only) asserts these align with the
-// kernel spec.
+/**
+ * markdown-it-wikirefs' own vocab consts: markdown-it rule names / token tags
+ * and the 'linktype' token attr key (decorated token types like 'wikilink_open'
+ * re-spell these stems). Kept local so the package needs no runtime dep on
+ * kernel-contract; test/kernel-conform.spec.ts asserts they align with it.
+ */
 
 export const WIKI: { readonly ATTR: 'wikiattr'; readonly LINK: 'wikilink'; readonly EMBED: 'wikiembed' } = {
   ATTR  : 'wikiattr',

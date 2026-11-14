@@ -9,8 +9,7 @@ import type {
 } from './types';
 
 
-// perform any file preparations before we do anything --
-// (like flush the current file's entry in index if there is one)
+/** Runs `prepFile` before any other render rule (e.g. flush the file's index entry). */
 export const prep_file = (
   md: MarkdownIt,
   opts: (Partial<WikiRefsOptions> | Partial<WikiAttrsOptions> | Partial<WikiLinksOptions>),

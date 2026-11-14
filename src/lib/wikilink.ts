@@ -9,6 +9,7 @@ import type { WikiLinksOptions } from '../util/types';
 import { WIKI, TYPE } from './const';
 
 
+/** Registers the wikilink inline rule and its link renderers. */
 export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
 
   // rulers
