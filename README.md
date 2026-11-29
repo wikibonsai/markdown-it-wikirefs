@@ -1,7 +1,8 @@
 # markdown-it-wikirefs
 
 [![A WikiBonsai Project](https://img.shields.io/badge/%F0%9F%8E%8B-A%20WikiBonsai%20Project-brightgreen)](https://github.com/wikibonsai/wikibonsai)
-[![NPM package](https://img.shields.io/npm/v/markdown-it-wikirefs)](https://npmjs.org/package/markdown-it-wikirefs)
+[![underhood: no magic](https://underhood-badge.netlify.app/badges/code-only.svg)](https://underhood-badge.netlify.app)
+[![NPM package](https://img.shields.io/npm/v/@wikibonsai/markdown-it-wikirefs)](https://npmjs.org/package/@wikibonsai/markdown-it-wikirefs)
 
 A markdown-it plugin to process [[[wikirefs]]](https://github.com/wikibonsai/wikirefs)
 
@@ -51,7 +52,6 @@ const wikirefs_plugin = require('@wikibonsai/markdown-it-wikirefs').default;
 
 For syntax specifications, see the [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec) repo.
 
-## Option recommendations
 ## System
 
 The plugin registers one markdown-it rule set per construct. The option resolvers answer where a file lives and what to call it; the metadata hooks report each wikiref found. Wikiref syntax comes from [wikirefs](https://github.com/wikibonsai/wikirefs), slugs and escaping from [twine-utils](https://github.com/wikibonsai/twine-utils).
@@ -92,6 +92,7 @@ flowchart BT
     style wikirefs stroke-dasharray:6 4,fill:none
 ```
 
+## Option recommendations
 
 For render output:
 - `resolveHtmlText`
