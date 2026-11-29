@@ -240,7 +240,8 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   // </aside>
 
   function wikiattr_open(): string {
-    return `<aside class="${opts.cssNames.attrbox}">\n<dl>\n`;
+    return `<aside class="${opts.cssNames.attrbox}">\n`
+         +   '<dl>\n';
   }
 
   // attr : key : attrtype
@@ -254,12 +255,21 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
       if (tokens[i].type === 'wikiattr_open') { break; }
     }
     const itemOpen: string = `<div class="${opts.cssNames.attrItem}">\n`;
-    const prefix: string = hasPriorKey ? `</div>\n${itemOpen}` : itemOpen;
+    const prefix: string = hasPriorKey
+                         ? '</div>\n'
+                         + itemOpen
+                         : itemOpen;
     // the attrtype's class rides the dt, not the anchor (see wikirefs-spec)
     // note-derived attrtype is escaped at this render boundary.
     return attrtype
-         ? `${prefix}<dt class="${opts.cssNames.reftype + twine.slugify(attrtype)}">${twine.escapeHTML(attrtype)}</dt>\n`
-         : `${prefix}<dt>attrtype error</dt>\n`;
+         ? prefix
+         +   `<dt class="${opts.cssNames.reftype + twine.slugify(attrtype)}">`
+         +     twine.escapeHTML(attrtype)
+         +   '</dt>\n'
+         : prefix
+         +   '<dt>'
+         +     'attrtype error'
+         +   '</dt>\n';
   }
 
   // attr : val(s) : item(s)

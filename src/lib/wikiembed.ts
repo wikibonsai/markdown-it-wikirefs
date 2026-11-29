@@ -358,7 +358,8 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const token: Token | null = tokens[index];
     // error
     if (token === null) { return 'token error'; }
-    return `<i class="${opts.cssNames.linkIcon}"></i>\n`;
+    return `<i class="${opts.cssNames.linkIcon}">`
+         + '</i>\n';
   }
 
   function wikiembed_link_close(): string {
@@ -402,7 +403,11 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const mediaExt: string = twine.extname(filename).toLowerCase();
     const mime: string = twine.extname(filename).replace('.', '').toLowerCase();
     const label: string | null = token.attrGet('label');
-    const caption: string = label ? `<figcaption>${twine.escapeHTML(label)}</figcaption>\n` : '';
+    const caption: string = label
+                          ? '<figcaption>'
+                          +   twine.escapeHTML(label)
+                          + '</figcaption>\n'
+                          : '';
     // render: open <figure>
     let content: string = `<figure class="${opts.cssNames.embedMedia}"`
                         +   ` src="${filenameSlug}"`
@@ -413,13 +418,17 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
       content += `<object class="${opts.cssNames.embedPDF}"`
                +   ` data="${pdfSrc}"`
                +   ' type="application/pdf">\n';
-      content += `<a href="${pdfSrc}">${filenameSlug}</a>\n`;
+      content += `<a href="${pdfSrc}">`
+               +   filenameSlug
+               + '</a>\n';
       content += '</object>\n';
     // audio
     } else if (twine.AUDIO_EXTS.has(mediaExt)) {
       content += htmlHref
-               ? `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}" src="${htmlHref}"></audio>\n`
-               : `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}"></audio>\n`;
+               ? `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}" src="${htmlHref}">`
+               + '</audio>\n'
+               : `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}">`
+               + '</audio>\n';
     // image (with alt attribute)
     } else if (twine.IMAGE_EXTS.has(mediaExt)) {
       content += htmlHref
@@ -428,8 +437,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     // video
     } else if (twine.VIDEO_EXTS.has(mediaExt)) {
       content += htmlHref
-               ? `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}" src="${htmlHref}"></video>\n`
-               : `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}"></video>\n`;
+               ? `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}" src="${htmlHref}">`
+               + '</video>\n'
+               : `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}">`
+               + '</video>\n';
     } else {
       // note: this is probably not technically possible (due to 'wikirefs.isMedia()' check)
       content += 'media error\n';
