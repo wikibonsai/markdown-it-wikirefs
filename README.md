@@ -52,6 +52,46 @@ const wikirefs_plugin = require('@wikibonsai/markdown-it-wikirefs').default;
 For syntax specifications, see the [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec) repo.
 
 ## Option recommendations
+## System
+
+The plugin registers one markdown-it rule set per construct. The option resolvers answer where a file lives and what to call it; the metadata hooks report each wikiref found. Wikiref syntax comes from [wikirefs](https://github.com/wikibonsai/wikirefs), slugs and escaping from [twine-utils](https://github.com/wikibonsai/twine-utils).
+
+```mermaid
+%% wb:diagram system
+%% wb:unbound consumers
+%% wb:pkg wikirefs = wikirefs
+%% wb:role blue = stateless compute
+%% wb:role amber = writes state
+flowchart BT
+    consumers["<b>consumers</b><br/>own the markdown-it instance and its env"]
+
+    plugin["<b>plugin</b><br/>registers the rules the options enable<br/>owns: the option defaults<hr/><i>src/index.ts, src/util/types.ts, src/util/prep-file.ts</i>"]
+
+    subgraph rules[" "]
+        wikiattr["<b>wikiattr</b><br/>block rule and attrbox renderers<br/>owns: env.attrs<hr/><i>src/lib/wikiattr.ts</i>"]
+        wikilink["<b>wikilink</b><br/>inline rule and anchor renderers<br/>owns: nothing<hr/><i>src/lib/wikilink.ts</i>"]
+        wikiembed["<b>wikiembed</b><br/>inline rule, hoist rule, and embed renderers<br/>owns: nothing<hr/><i>src/lib/wikiembed.ts</i>"]
+    end
+
+    wikirefs["<b>wikirefs</b><br/>the wikiref grammar"]
+
+    consumers -->|"options"| plugin
+    plugin -->|"options"| wikiattr
+    plugin -->|"options"| wikilink
+    plugin -->|"options"| wikiembed
+    consumers -->|"markdown, env"| rules
+    rules -->|"html, metadata calls"| consumers
+
+    wikiattr -.-> wikirefs
+    wikilink -.-> wikirefs
+    wikiembed -.-> wikirefs
+
+    style rules stroke:#5a8fd6,stroke-width:2px,fill:none
+    style wikiattr stroke:#c99a2e,stroke-width:2px,fill:none
+    style consumers stroke-dasharray:6 4,fill:none
+    style wikirefs stroke-dasharray:6 4,fill:none
+```
+
 
 For render output:
 - `resolveHtmlText`
