@@ -107,7 +107,9 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
 
   // render
 
-  function metadata_wikilink(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function metadata_wikilink(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
     // don't let 'linktype' be 'null' -- untyped wikilinks have empty strings for 'linktype'
@@ -130,7 +132,9 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
   //
   // <a class="wiki link doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
 
-  function wikilink_open(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikilink_open(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     // load
     const token: Token | null = tokens[index];
     const invalidOpen: string = `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">`;
@@ -147,8 +151,8 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
       return invalidOpen;
     // valid
     } else {
-      // the file anchor stays fragment-less when the header is invalid — the
-      // second anchor (wikilink_close) carries the full file#fragment href
+      // the file anchor stays fragment-less when the header is invalid;
+      // wikilink_close adds the file#fragment anchor
       if (header !== null && header.length > 0 && !invalidHeader(env, filename, header)) {
         htmlHref = htmlHref + '#' + twine.slugify(header);
       }
@@ -175,16 +179,17 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     }
   }
 
-  // valid file, invalid header: TWO anchors — a fragment-less valid file anchor
-  // (navigate) + an invalid header anchor carrying the full file#fragment href
-  // (the consumer's creation trigger).
+  // valid file, invalid header: a fragment-less file anchor,
+  // then an invalid header anchor carrying the file#fragment href
   function invalidHeader(env: any, filename: string | null, header: string | null): boolean {
     return (filename !== null) && (header !== null) && (header.length > 0)
-      && (opts.resolveMkdnHeader !== undefined)
-      && (opts.resolveMkdnHeader(env, filename, header) === false);
+        && (opts.resolveMkdnHeader !== undefined)
+        && (opts.resolveMkdnHeader(env, filename, header) === false);
   }
 
-  function wikilink_body(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikilink_body(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     // load
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
@@ -207,12 +212,13 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
         }
       }
     }
-    // anchor text is note-derived (filename / label / resolved title) -- escape
-    // at the render boundary (escapeHTML, the fleet-wide escape)
+    // anchor text is note-derived (filename, label, or title) -- escape at the render boundary
     return twine.escapeHTML(token.content);
   }
 
-  function wikilink_close(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikilink_close(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     const token: Token | null = tokens[index];
     const filename: string | null = token ? token.attrGet('filename') : null;
     const header: string | null = token ? token.attrGet('header') : null;
@@ -222,7 +228,10 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     const cssNames: any = opts.cssNames || {};
     const fullHref: string = twine.escapeHTML(opts.baseUrl + htmlHref + '#' + twine.slugify(header as string));
     return '</a>'
-      + `<a class="${cssNames.wiki || 'wiki'} ${cssNames.header || 'header'} ${cssNames.invalid || 'invalid'}"`
-      + ` href="${fullHref}" data-href="${fullHref}">#${twine.escapeHTML(header as string)}</a>`;
+         + `<a class="${cssNames.wiki || 'wiki'} ${cssNames.header || 'header'} ${cssNames.invalid || 'invalid'}"`
+         +   ` href="${fullHref}"`
+         +   ` data-href="${fullHref}">`
+         +     `#${twine.escapeHTML(header as string)}`
+         + '</a>';
   }
 };

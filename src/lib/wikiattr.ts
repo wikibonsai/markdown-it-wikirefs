@@ -45,7 +45,9 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
 
   // rulers
 
-  function wikiattr(state: StateBlock, startLine: number, endLine: number, silent: boolean): boolean {
+  function wikiattr(
+    state: StateBlock, startLine: number, endLine: number, silent: boolean,
+  ): boolean {
     // return false cases //
 
     // skip indented code blocks
@@ -208,7 +210,9 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
 
   // tokens
 
-  function metadata_wikiattr(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function metadata_wikiattr(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     const token: Token = tokens[index];
     const attrtype: string | null = token.attrGet('key');
     // @ts-expect-error: forcing array -- technically not supposed to, but it works so nicely here (see note above)
@@ -235,14 +239,12 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   //    </dl>
   // </aside>
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  function wikiattr_open(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiattr_open(): string {
     return `<aside class="${opts.cssNames.attrbox}">\n<dl>\n`;
   }
 
   // attr : key : attrtype
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  function wikiattr_key(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiattr_key(tokens: Token[], index: number): string {
     const token: Token = tokens[index];
     const attrtype: string | null = token.attrGet('key');
     // Check if there's a previous wikiattr_key (meaning we need to close the previous group div)
@@ -251,18 +253,20 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
       if (tokens[i].type === 'wikiattr_key') { hasPriorKey = true; break; }
       if (tokens[i].type === 'wikiattr_open') { break; }
     }
-    const prefix: string = hasPriorKey ? `</div>\n<div class="${opts.cssNames.attrItem}">\n` : `<div class="${opts.cssNames.attrItem}">\n`;
-    // the attrtype's class rides the dt (dt = relation color, dd > a = target
-    // color, mirroring the graph) -- see wikirefs-spec
+    const itemOpen: string = `<div class="${opts.cssNames.attrItem}">\n`;
+    const prefix: string = hasPriorKey ? `</div>\n${itemOpen}` : itemOpen;
+    // the attrtype's class rides the dt, not the anchor (see wikirefs-spec)
     // note-derived attrtype is escaped at this render boundary.
     return attrtype
-      ? `${prefix}<dt class="${opts.cssNames.reftype + twine.slugify(attrtype)}">${twine.escapeHTML(attrtype)}</dt>\n`
-      : `${prefix}<dt>attrtype error</dt>\n`;
+         ? `${prefix}<dt class="${opts.cssNames.reftype + twine.slugify(attrtype)}">${twine.escapeHTML(attrtype)}</dt>\n`
+         : `${prefix}<dt>attrtype error</dt>\n`;
   }
 
   // attr : val(s) : item(s)
 
-  function wikiattr_val(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiattr_val(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     // load
     const token: Token = tokens[index];
     if (token === null) { return '<dd>token error</dd>\n'; }
@@ -275,8 +279,11 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     // invalid
     if (htmlHref === undefined) {
       const wikitext: string = (filename !== null) ? filename : 'error';
-      return `<dd><a class="${opts.cssNames.attr} ${opts.cssNames.wiki} ${opts.cssNames.invalid}">`
-        + `${twine.escapeHTML(wikirefs.CONST.MARKER.OPEN + wikitext + wikirefs.CONST.MARKER.CLOSE)}</a></dd>\n`;
+      return '<dd>'
+           +   `<a class="${opts.cssNames.attr} ${opts.cssNames.wiki} ${opts.cssNames.invalid}">`
+           +     `${twine.escapeHTML(wikirefs.CONST.MARKER.OPEN + wikitext + wikirefs.CONST.MARKER.CLOSE)}`
+           +   '</a>'
+           + '</dd>\n';
     // valid
     } else {
       const attrtype: string | null = token.attrGet('key');
@@ -288,8 +295,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
       }
       // 'wiki'
       cssClassArray.push(opts.cssNames.wiki);
-      // NO reftype__ here: the attrtype's class lives on the <dt> (see
-      // wikiattr_key) -- attr anchors carry structure + doctype only
+      // no reftype__ here: the attrtype's class lives on the <dt> (see wikiattr_key)
       // '<doctype>'
       if ((doctype !== null) && (doctype !== undefined) && (doctype.length !== 0)) {
         const docTypeSlug: string = twine.slugify(doctype);
@@ -298,11 +304,19 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
       const css: string = cssClassArray.join(' ');
       // note-derived href + text -- escape at the render boundary
       const href: string = twine.escapeHTML(opts.baseUrl + htmlHref);
-      return `<dd><a class="${css}" href="${href}" data-href="${href}">${twine.escapeHTML(htmlText ?? filename)}</a></dd>\n`;
+      return '<dd>'
+           +   `<a class="${css}"`
+           +     ` href="${href}"`
+           +     ` data-href="${href}">`
+           +       `${twine.escapeHTML(htmlText ?? filename)}`
+           +   '</a>'
+           + '</dd>\n';
     }
   }
 
-  function wikiattr_close(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiattr_close(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     delete env.cur_attr_type;
     return '</div>\n</dl>\n</aside>\n';
   }

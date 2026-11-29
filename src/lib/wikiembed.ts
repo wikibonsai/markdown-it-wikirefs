@@ -83,15 +83,8 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     return true;
   }
 
-  // core rule: hoist mid-text embeds out of paragraphs.
-  //
-  // Scans the flat token stream for paragraph_open / inline / paragraph_close triples.
-  // When the inline token's children contain a wikiembed_link_inline, we split the
-  // children at the embed, emit sibling block tokens:
-  //   [paragraph_open inline(before) paragraph_close]?
-  //   [wikiembed block tokens]
-  //   [paragraph_open inline(after) paragraph_close]?
-  // Empty / whitespace-only text runs produce no <p>; punctuation-only runs do.
+  // core rule: a paragraph holding a wikiembed_link_inline splits into [p]? [embed block] [p]?
+  // empty or whitespace-only text runs produce no <p>; punctuation-only runs do.
   function wikiembed_hoist_rule(state: StateCore): void {
     const tokens: Token[] = state.tokens;
     let i: number = 0;
@@ -116,10 +109,7 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
       // found one — build replacement tokens
       const replacement: Token[] = [];
 
-      // helper: build a paragraph token sequence from a child slice.
-      // Trims surrounding softbreaks, and trims leading/trailing whitespace from
-      // the boundary text tokens (the split at an embed boundary leaves trailing/leading
-      // spaces on text tokens that would render as visible spurious spaces).
+      // paragraph tokens from a child slice; trims the softbreaks and whitespace left at the split
       const makePara = (slice: Token[]): Token[] => {
         // trim leading/trailing softbreak tokens
         let start: number = 0;
@@ -244,9 +234,8 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
 
   // render
 
-  // note (markdown) embeds -> a self-contained <article class="embed-wrapper"> block
-  // holding a title, a link icon, and the embedded content; the full shape is
-  // pinned in wikirefs-spec (cases/wikiembed-mkdn.ts)
+  // note (markdown) embeds -> <article class="embed-wrapper"> holding title, link icon, content
+  // (the full shape is pinned in wikirefs-spec)
 
   // media embeds (audio, img, video) -> a block <figure>:
   //
@@ -254,7 +243,9 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   //   <audio class="embed-audio" controls type="audio/mp3" src="/tests/fixtures/audio.mp3"></audio>
   // </figure>
 
-  function metadata_wikiembed(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function metadata_wikiembed(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
     // don't let 'linktype' be 'null' -- untyped wikiembeds have empty strings for 'linktype'
@@ -268,8 +259,7 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
 
   // embed
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  function wikiembed_open(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_open(tokens: Token[], index: number): string {
     // load
     const token: Token | null = tokens[index];
     const filename : string | null = token.attrGet('filename');
@@ -284,12 +274,13 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
 
   // title
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  function wikiembed_title_open(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_title_open(): string {
     return `<div class="${opts.cssNames.embedTitle}">\n`;
   }
 
-  function wikiembed_title_body(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_title_body(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     // load
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
@@ -301,7 +292,9 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const doctype: string | undefined  = opts.resolveDocType                 ? opts.resolveDocType(env, filename)  : '';
     // render
     if (htmlHref === undefined) {
-      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.embed} ${opts.cssNames.invalid}">\n${twine.escapeHTML(htmlText ?? filename)}\n</a>\n`;
+      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.embed} ${opts.cssNames.invalid}">\n`
+           +   `${twine.escapeHTML(htmlText ?? filename)}\n`
+           + '</a>\n';
     } else {
       if (header !== null && header.length > 0) {
         htmlHref = htmlHref + '#' + twine.slugify(header);
@@ -318,21 +311,27 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
       const css: string = cssClassArray.join(' ');
       // note-derived href + text -- escape at the render boundary
       const href: string = twine.escapeHTML(opts.baseUrl + htmlHref);
-      return `<a class="${css}" href="${href}" data-href="${href}">\n${twine.escapeHTML(htmlText ?? filename)}\n</a>\n`;
+      return `<a class="${css}"`
+           +   ` href="${href}"`
+           +   ` data-href="${href}">\n`
+           +     `${twine.escapeHTML(htmlText ?? filename)}\n`
+           + '</a>\n';
     }
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  function wikiembed_title_close(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_title_close(): string {
     return '</div>\n';
   }
 
   // link
 
-  function wikiembed_link_open(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_link_open(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     // load
     const token: Token | null = tokens[index];
-    const invalidOpen: string = `<div class="${opts.cssNames.embedLink}">\n<a class="${opts.cssNames.embedLinkIcon} ${opts.cssNames.invalid}">\n`;
+    const invalidOpen: string = `<div class="${opts.cssNames.embedLink}">\n`
+                              +   `<a class="${opts.cssNames.embedLinkIcon} ${opts.cssNames.invalid}">\n`;
     if (token === null) { return invalidOpen; }
     const filename: string | null = token.attrGet('filename');
     const header: string | null = token.attrGet('header');
@@ -348,31 +347,33 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
         htmlHref = htmlHref + '#' + twine.slugify(header);
       }
       const href: string = twine.escapeHTML(opts.baseUrl + htmlHref);
-      return `<div class="${opts.cssNames.embedLink}">\n<a class="${opts.cssNames.embedLinkIcon}" href="${href}" data-href="${href}">\n`;
+      return `<div class="${opts.cssNames.embedLink}">\n`
+           +   `<a class="${opts.cssNames.embedLinkIcon}"`
+           +     ` href="${href}"`
+           +     ` data-href="${href}">\n`;
     }
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  function wikiembed_link_body(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_link_body(tokens: Token[], index: number): string {
     const token: Token | null = tokens[index];
     // error
     if (token === null) { return 'token error'; }
     return `<i class="${opts.cssNames.linkIcon}"></i>\n`;
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  function wikiembed_link_close(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_link_close(): string {
     return '</a>\n</div>\n';
   }
 
   // content
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  function wikiembed_content_open(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_content_open(): string {
     return `<div class="${opts.cssNames.embedContent}">\n`;
   }
 
-  function wikiembed_content_body_md(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_content_body_md(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     // load
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
@@ -382,12 +383,13 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const htmlContent: string | undefined = opts.resolveEmbedContent(env, filename, hText ?? undefined);
     // render
     token.content = htmlContent ? htmlContent : opts.embeds.errorContent + '\'' + filename + '\'';
-    // normalize to exactly one trailing newline (resolved markdown content already ends in
-    // `\n`; a raw sentinel like 'cycle detected' does not) — no spurious blank before </div>.
+    // exactly one trailing newline (a raw sentinel like 'cycle detected' has none)
     return token.content.replace(/\n+$/, '') + '\n';
   }
 
-  function wikiembed_content_body_media(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_content_body_media(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     // load
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
@@ -402,31 +404,32 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const label: string | null = token.attrGet('label');
     const caption: string = label ? `<figcaption>${twine.escapeHTML(label)}</figcaption>\n` : '';
     // render: open <figure>
-    let content: string = `<figure class="${opts.cssNames.embedMedia}" src="${filenameSlug}" alt="${filenameSlug}">\n`;
+    let content: string = `<figure class="${opts.cssNames.embedMedia}"`
+                        +   ` src="${filenameSlug}"`
+                        +   ` alt="${filenameSlug}">\n`;
     // PDF
     if (mediaExt === twine.PDF_EXT) {
       const pdfSrc: string = htmlHref ?? '';
-      content += `<object class="${opts.cssNames.embedPDF}" data="${pdfSrc}" type="application/pdf">\n`;
+      content += `<object class="${opts.cssNames.embedPDF}"`
+               +   ` data="${pdfSrc}"`
+               +   ' type="application/pdf">\n';
       content += `<a href="${pdfSrc}">${filenameSlug}</a>\n`;
       content += '</object>\n';
     // audio
     } else if (twine.AUDIO_EXTS.has(mediaExt)) {
-      content += htmlHref ?
-        `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}" src="${htmlHref}"></audio>\n`
-        :
-        `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}"></audio>\n`;
-    // image — add alt attribute
+      content += htmlHref
+               ? `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}" src="${htmlHref}"></audio>\n`
+               : `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}"></audio>\n`;
+    // image (with alt attribute)
     } else if (twine.IMAGE_EXTS.has(mediaExt)) {
-      content += htmlHref ?
-        `<img class="${opts.cssNames.embedImage}" src="${htmlHref}" alt="${filenameSlug}">\n`
-        :
-        `<img class="${opts.cssNames.embedImage}" alt="${filenameSlug}">\n`;
+      content += htmlHref
+               ? `<img class="${opts.cssNames.embedImage}" src="${htmlHref}" alt="${filenameSlug}">\n`
+               : `<img class="${opts.cssNames.embedImage}" alt="${filenameSlug}">\n`;
     // video
     } else if (twine.VIDEO_EXTS.has(mediaExt)) {
-      content += htmlHref ?
-        `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}" src="${htmlHref}"></video>\n`
-        :
-        `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}"></video>\n`;
+      content += htmlHref
+               ? `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}" src="${htmlHref}"></video>\n`
+               : `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}"></video>\n`;
     } else {
       // note: this is probably not technically possible (due to 'wikirefs.isMedia()' check)
       content += 'media error\n';
@@ -438,19 +441,16 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     return token.content;
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  function wikiembed_content_close(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_content_close(): string {
     return '</div>\n';
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  function wikiembed_close(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
+  function wikiembed_close(tokens: Token[], index: number): string {
     // load
     const token: Token | null = tokens[index];
     const filename : string | null = token.attrGet('filename');
     if (filename === null) { return 'filename error'; }
-    // render: the media <figure> is fully emitted (open + media + caption + close) by
-    // wikiembed_content_body_media, so nothing to close here. note embeds close <article>.
+    // media <figure> closes in wikiembed_content_body_media; note embeds close <article>
     if (wikirefs.isMedia(filename)) {
       return '';
     } else {
@@ -458,13 +458,11 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     }
   }
 
-  // mid-text embed -> hoisted to block article by core rule; this renderer is a
-  // fallback that should not be reached in normal flow.
+  // an embed token the hoist rule did not reach (outside a paragraph) renders as a wiki link
 
-  function wikiembed_link_inline(tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any): string {
-    // This token is consumed by the core hoist rule before rendering; if we end up
-    // here it means the embed appears outside a paragraph (e.g. already rendered by
-    // a nested content path). Render it as a raw embed block.
+  function wikiembed_link_inline(
+    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+  ): string {
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
     const filename: string | null = token.attrGet('filename');
@@ -475,9 +473,11 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const doctype: string | undefined  = opts.resolveDocType ? opts.resolveDocType(env, filename) : '';
     // invalid -> raw display (matches wikilink)
     if (htmlHref === undefined) {
-      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">${twine.escapeHTML(token.content)}</a>`;
+      return `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">`
+           +   `${twine.escapeHTML(token.content)}`
+           + '</a>';
     }
-    // valid -> wiki link (fallback; core rule should have hoisted this to block)
+    // valid -> wiki link
     if (header !== null && header.length > 0) {
       htmlHref = htmlHref + '#' + twine.slugify(header);
     }
@@ -491,6 +491,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const css: string = cssClassArray.join(' ');
     // note-derived href + text -- escape at the render boundary
     const href: string = twine.escapeHTML(opts.baseUrl + htmlHref);
-    return `<a class="${css}" href="${href}" data-href="${href}">${twine.escapeHTML(htmlText ?? filename)}</a>`;
+    return `<a class="${css}"`
+         +   ` href="${href}"`
+         +   ` data-href="${href}">`
+         +     `${twine.escapeHTML(htmlText ?? filename)}`
+         + '</a>';
   }
 };

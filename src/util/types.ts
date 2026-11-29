@@ -56,8 +56,7 @@ export interface WikiRefsOptions extends MarkdownIt.Options {
   resolveHtmlText: (env: any, fname: string) => string | undefined;
   resolveHtmlHref: (env: any, fname: string) => string | undefined;
   resolveDocType?: (env: any, fname: string) => string | undefined;
-  // header-level existence: false = valid file, invalid header (render the invalid
-  // header span); true/undefined = render unchanged (no index truth — never guess).
+  // false = invalid header on a valid file (renders the invalid header anchor); else unchanged
   resolveMkdnHeader?: (env: any, fname: string, header: string) => boolean | undefined;
   // embed-only
   resolveEmbedContent: (env: any, fname: string, hText?: string | undefined) => string | undefined;
@@ -80,8 +79,7 @@ export interface WikiAttrsOptions extends MarkdownIt.Options {
   resolveHtmlText: (env: any, fname: string) => string | undefined;
   resolveHtmlHref: (env: any, fname: string) => string | undefined;
   resolveDocType?: (env: any, fname: string) => string | undefined;
-  // header-level existence: false = valid file, invalid header (render the invalid
-  // header span); true/undefined = render unchanged (no index truth — never guess).
+  // false = invalid header on a valid file (renders the invalid header anchor); else unchanged
   resolveMkdnHeader?: (env: any, fname: string, header: string) => boolean | undefined;
   // metadata functions
   addAttr?: (env: any, attrtype: string, fname: string) => void;
@@ -98,8 +96,7 @@ export interface WikiLinksOptions extends MarkdownIt.Options {
   resolveHtmlText: (env: any, fname: string) => string | undefined;
   resolveHtmlHref: (env: any, fname: string) => string | undefined;
   resolveDocType?: (env: any, fname: string) => string | undefined;
-  // header-level existence: false = valid file, invalid header (render the invalid
-  // header span); true/undefined = render unchanged (no index truth — never guess).
+  // false = invalid header on a valid file (renders the invalid header anchor); else unchanged
   resolveMkdnHeader?: (env: any, fname: string, header: string) => boolean | undefined;
   // metadata functions
   addLink?: (env: any, linktype: string, fname: string, header?: string) => void;
@@ -116,8 +113,7 @@ export interface WikiEmbedsOptions extends MarkdownIt.Options {
   resolveHtmlText: (env: any, fname: string) => string | undefined;
   resolveHtmlHref: (env: any, fname: string) => string | undefined;
   resolveDocType?: (env: any, fname: string) => string | undefined;
-  // header-level existence: false = valid file, invalid header (render the invalid
-  // header span); true/undefined = render unchanged (no index truth — never guess).
+  // false = invalid header on a valid file (renders the invalid header anchor); else unchanged
   resolveMkdnHeader?: (env: any, fname: string, header: string) => boolean | undefined;
   resolveEmbedContent: (env: any, fname: string, hText?: string | undefined) => string | undefined;
   // metadata functions
