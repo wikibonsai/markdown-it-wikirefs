@@ -46,7 +46,10 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   // rulers
 
   function wikiattr(
-    state: StateBlock, startLine: number, endLine: number, silent: boolean,
+    state: StateBlock,
+    startLine: number,
+    endLine: number,
+    silent: boolean,
   ): boolean {
     // return false cases //
 
@@ -211,7 +214,10 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   // tokens
 
   function metadata_wikiattr(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     const token: Token = tokens[index];
     const attrtype: string | null = token.attrGet('key');
@@ -275,7 +281,10 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   // attr : val(s) : item(s)
 
   function wikiattr_val(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     // load
     const token: Token = tokens[index];
@@ -325,7 +334,10 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   }
 
   function wikiattr_close(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     delete env.cur_attr_type;
     return '</div>\n</dl>\n</aside>\n';

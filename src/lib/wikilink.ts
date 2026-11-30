@@ -108,7 +108,10 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
   // render
 
   function metadata_wikilink(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
@@ -133,7 +136,10 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
   // <a class="wiki link doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
 
   function wikilink_open(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     // load
     const token: Token | null = tokens[index];
@@ -188,7 +194,10 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
   }
 
   function wikilink_body(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     // load
     const token: Token | null = tokens[index];
@@ -217,7 +226,10 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
   }
 
   function wikilink_close(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     const token: Token | null = tokens[index];
     const filename: string | null = token ? token.attrGet('filename') : null;

@@ -31,7 +31,10 @@ export const prep_file = (
   md.renderer.rules.trigger_prep_file = trigger_prep_file;
 
   function trigger_prep_file(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     if (opts.prepFile) { opts.prepFile(env); }
     return '';

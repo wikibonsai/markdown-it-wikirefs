@@ -244,7 +244,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   // </figure>
 
   function metadata_wikiembed(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
@@ -279,7 +282,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   }
 
   function wikiembed_title_body(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     // load
     const token: Token | null = tokens[index];
@@ -326,7 +332,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   // link
 
   function wikiembed_link_open(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     // load
     const token: Token | null = tokens[index];
@@ -373,7 +382,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   }
 
   function wikiembed_content_body_md(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     // load
     const token: Token | null = tokens[index];
@@ -389,7 +401,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   }
 
   function wikiembed_content_body_media(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     // load
     const token: Token | null = tokens[index];
@@ -472,7 +487,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   // an embed token the hoist rule did not reach (outside a paragraph) renders as a wiki link
 
   function wikiembed_link_inline(
-    tokens: Token[], index: number, mdOpts: MarkdownIt.Options, env?: any,
+    tokens: Token[],
+    index: number,
+    mdOpts: MarkdownIt.Options,
+    env?: any,
   ): string {
     const token: Token | null = tokens[index];
     if (token === null) { return 'token error'; }
