@@ -14,20 +14,15 @@ import type { DeepPartial } from './types';
 import { makeMockOptsForRenderOnly } from './config';
 
 
-// shared render-test setup. wikirefs stands alone here — caml is not co-registered
-// (caml + wikirefs interop is tested from the caml side, in markdown-it-caml). this file
-// owns the pipeline BUILDERS only — buildRenderCtx (the recursive embed resolver, used by
-// render.spec) and buildMd (the config helper). the render runner + expected-html
-// overrides live in render.spec.ts.
+// pipeline builders: buildRenderCtx (recursive embed resolver) and buildMd (config helper)
+// caml is not registered here
 
 export interface RenderCtx {
   md: MarkdownIt;
   env: any;
 }
 
-// build a wikirefs render pipeline. footnote is loaded for the gfm-footnote fixtures.
-// the embed resolver recursively renders embedded fixture content (with cycle detection
-// + header-section extraction).
+// footnote is loaded for the gfm fixtures; the embed resolver renders fixture content recursively
 export function buildRenderCtx(ctxOpts?: { docTypes?: boolean }): RenderCtx {
   const env: any = { absPath: '/tests/fixtures/file-with-wikilink.md' };
   let md: MarkdownIt = markdown().use(footnote as any);
@@ -35,7 +30,11 @@ export function buildRenderCtx(ctxOpts?: { docTypes?: boolean }): RenderCtx {
     ...makeMockOptsForRenderOnly(ctxOpts),
     // todo: 'inCycle'
     // note: it ain't pretty, but it gets the job done...
-    resolveEmbedContent: (rEnv: any, filename: string, hText?: string | undefined): (string | undefined) => {
+    resolveEmbedContent: (
+      rEnv: any,
+      filename: string,
+      hText?: string | undefined,
+    ): (string | undefined) => {
       // markdown-only
       if (wikirefs.isMedia(filename)) { return; }
       // cycle detection
@@ -53,7 +52,7 @@ export function buildRenderCtx(ctxOpts?: { docTypes?: boolean }): RenderCtx {
       const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
       let mkdnContent: string | undefined = fakeFile ? fakeFile.content : undefined;
       if (mkdnContent !== undefined && hText !== undefined && hText.length > 0) {
-        mkdnContent = twine.getHeaderSection(mkdnContent, hText);
+        mkdnContent = twine.getHeaderSection(hText, mkdnContent);
       }
       let htmlContent: string | undefined;
       if (mkdnContent === undefined) {
@@ -73,10 +72,7 @@ export function buildRenderCtx(ctxOpts?: { docTypes?: boolean }): RenderCtx {
   return { md, env };
 }
 
-// build a config render pipeline: per-case `extraOpts` layered over the render-only mock
-// base (defu: extraOpts wins). the plugin's default resolveEmbedContent (`${fname} content`,
-// or `${fname} content at ${hText}` for a header embed) supplies embed bodies, so no
-// recursive resolver is needed for config cases.
+// per-case extraOpts layered over the render-only mock base (defu: extraOpts wins)
 export function buildMd(extraOpts: DeepPartial<WikiRefsOptions> = {}): (src: string) => string {
   const opts: Partial<WikiRefsOptions> = defu(extraOpts, makeMockOptsForRenderOnly()) as Partial<WikiRefsOptions>;
   const md: MarkdownIt = markdown().use(wikirefs_plugin, opts);

@@ -8,16 +8,14 @@ import type { RenderCtx } from './setup';
 import { buildRenderCtx } from './setup';
 
 
-// wikirefs render suite. Runs the full wikiRefCases (attrs + links + embeds),
-// wikiAttrWithoutCAML (the caml-absent attr set — wikirefs handles the wikiattr
-// primitive itself here), and markdown-it-specific cases. the render runner + expected-html
-// overrides live here (the config.*.spec.ts files carry their own local runners).
+// renders wikiRefCases, wikiAttrWithoutCAML, and the markdown-it-specific cases
 
-// iterate cases, render, assert. getCtx returns the per-test md/env (rebuilt in
-// beforeEach). numbering restarts per run() call (matches the passed set).
-// typed over the RENDER-side fields only (descr/mkdn/html) so both spec cases
-// (which also carry the parse-side `data`) and local renderer cases fit.
-function run(getCtx: () => RenderCtx, contextMsg: string, tests: Array<Pick<WikiRefTestCase, 'descr' | 'mkdn' | 'html'>>): void {
+// getCtx returns the per-test md/env; numbering restarts per run() call
+function run(
+  getCtx: () => RenderCtx,
+  contextMsg: string,
+  tests: Array<Pick<WikiRefTestCase, 'descr' | 'mkdn' | 'html'>>,
+): void {
   context(contextMsg, () => {
 
     let i: number = 0;
@@ -32,11 +30,7 @@ function run(getCtx: () => RenderCtx, contextMsg: string, tests: Array<Pick<Wiki
   });
 }
 
-// mutate the shared wikiRefCases html for cases where the spec ships a placeholder
-// or markdown-it diverges from the canonical html (footnotes, strikethrough, embed
-// whitespace, setext). idempotent — safe to call from multiple suites' before().
-// caml-agnostic: caml never forms an attrbox in these nested/inline contexts, so the
-// expected html is identical whether or not caml is co-registered.
+// adjusts spec html where markdown-it diverges: footnotes, strikethrough, embed whitespace, setext
 function applyExpectedOverrides(): void {
   wikiRefCases.forEach((testcase: WikiRefTestCase) => {
     // strikethrough: markdown-it outputs <s>, spec may expect <del>
@@ -202,14 +196,14 @@ function applyExpectedOverrides(): void {
           +     '<a class="wiki embed"'
           +       ' href="/tests/fixtures/doc-w-mkdn-constructs#footnote"'
           +       ' data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">\n'
-          +       'document with markdown constructs\n'
+          +         'document with markdown constructs\n'
           +     '</a>\n'
           +   '</div>\n'
           +   '<div class="embed-link">\n'
           +     '<a class="embed-link-icon"'
           +       ' href="/tests/fixtures/doc-w-mkdn-constructs#footnote"'
           +       ' data-href="/tests/fixtures/doc-w-mkdn-constructs#footnote">\n'
-          +       '<i class="link-icon"></i>\n'
+          +         '<i class="link-icon"></i>\n'
           +     '</a>\n'
           +   '</div>\n'
           +   '<div class="embed-content">\n'

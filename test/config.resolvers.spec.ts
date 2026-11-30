@@ -1,50 +1,38 @@
 import assert from 'node:assert/strict';
 
-import type { TestCase } from './types';
+import type { ConfigCase } from './types';
 import { buildMd } from './setup';
 
 
 describe('config; resolvers', () => {
 
-  // table-driven exact-html runner (local per file): builds a fresh pipeline per case with
-  // `opts` layered over the render-only mock base (buildMd merges via defu), renders `mkdn`,
-  // and asserts the FULL html.
-  function run(contextMsg: string, tests: TestCase[]): void {
-    context(contextMsg, () => {
+  // each case layers its opts over the render-only mock base and asserts the full html
+  const testResolver = (params: ConfigCase) => (): void => {
+    const actlHtml: string = buildMd(params.opts)(params.mkdn);
+    assert.strictEqual(actlHtml, params.html);
+  };
 
-      let i: number = 0;
-      for (const test of tests) {
-        const desc: string = `[${('00' + (++i)).slice(-3)}] ` + (test.descr || '');
-        it(desc, () => {
-          const actlHtml: string = buildMd(test.opts)(test.mkdn);
-          assert.strictEqual(actlHtml, test.html);
-        });
-      }
+  context('resolver functions', () => {
 
-    });
-  }
-
-  run('resolver functions', [
-    {
-      descr: 'resolveHtmlHref; valid',
+    it('resolveHtmlHref; valid', testResolver({
       opts: { resolveHtmlHref: (_e: any, f: string): string | undefined => f.startsWith('zombie') ? undefined : '/' + f },
       mkdn: '[[real-note]]\n',
       html: '<p><a class="wiki link" href="/real-note" data-href="/real-note">real-note</a></p>\n',
-    },
-    {
-      descr: 'resolveHtmlHref; zombie',
+    }));
+
+    it('resolveHtmlHref; zombie', testResolver({
       opts: { resolveHtmlHref: (_e: any, f: string): string | undefined => f.startsWith('zombie') ? undefined : '/' + f },
       mkdn: '[[zombie-x]]\n',
       html: '<p><a class="wiki link invalid">[[zombie-x]]</a></p>\n',
-    },
-    {
-      descr: 'resolveHtmlText',
+    }));
+
+    it('resolveHtmlText', testResolver({
       opts: { resolveHtmlText: (_e: any, f: string): string => f.startsWith('zombie') ? f : 'Title ' + f },
       mkdn: '[[fname-a]]\n',
       html: '<p><a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">Title fname-a</a></p>\n',
-    },
-    {
-      descr: 'resolveDocType',
+    }));
+
+    it('resolveDocType', testResolver({
       opts: { resolveDocType: (_e: any, f: string): string | undefined => f.startsWith('zombie') ? undefined : 'note' },
       mkdn: ':attrtype::[[fname-a]]\n',
       html: '<aside class="attrbox">\n'
@@ -55,9 +43,9 @@ describe('config; resolvers', () => {
           +     '</div>\n'
           +   '</dl>\n'
           + '</aside>\n',
-    },
-    {
-      descr: 'resolveDocType; none',
+    }));
+
+    it('resolveDocType; none', testResolver({
       opts: {},
       mkdn: ':attrtype::[[fname-a]]\n',
       html: '<aside class="attrbox">\n'
@@ -68,9 +56,9 @@ describe('config; resolvers', () => {
           +     '</div>\n'
           +   '</dl>\n'
           + '</aside>\n',
-    },
-    {
-      descr: 'resolveEmbedContent',
+    }));
+
+    it('resolveEmbedContent', testResolver({
       opts: { resolveEmbedContent: (_e: any, f: string): string | undefined => 'Embed content for ' + f },
       mkdn: '![[fname-a]]\n',
       html: '<article class="embed-wrapper">\n'
@@ -88,7 +76,8 @@ describe('config; resolvers', () => {
           +     'Embed content for fname-a\n'
           +   '</div>\n'
           + '</article>\n',
-    },
-  ]);
+    }));
+
+  });
 
 });
