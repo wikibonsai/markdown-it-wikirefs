@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
-import type { WikiRefsOptions } from '../src/util/types';
-import { buildMd } from './setup';
+import type { WikiRefsOptions } from '../../src';
+import { buildMd } from '../setup';
 
 
 describe('config; misc', () => {

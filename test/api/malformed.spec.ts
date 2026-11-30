@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
-import type { RenderCtx } from './setup';
-import { buildRenderCtx } from './setup';
+import type { RenderCtx } from '../setup';
+import { buildRenderCtx } from '../setup';
 
 
 // failure tier: broken input never throws and always renders a string

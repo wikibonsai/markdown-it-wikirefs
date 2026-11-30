@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
-import type { ConfigCase } from './types';
-import { buildMd } from './setup';
+import type { ConfigCase } from '../types';
+import { buildMd } from '../setup';
 
 
 describe('config; resolvers', () => {

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 
 
-import type { ConfigCase } from './types';
-import { buildMd } from './setup';
+import type { ConfigCase } from '../types';
+import { buildMd } from '../setup';
 
 
 // one construct enabled per opts row: an input is transformed only by its own construct

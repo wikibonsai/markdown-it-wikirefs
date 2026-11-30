@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import type { WikiRefTestCase } from '@wikibonsai/wikirefs-spec';
 import { wikiRefCases, wikiAttrWithoutCAML, wikiDocTypeCases } from '@wikibonsai/wikirefs-spec';
 
-import { markdownItCases } from './cases/markdown-it-specific';
-import type { RenderCtx } from './setup';
-import { buildRenderCtx } from './setup';
+import { markdownItCases } from '../cases/markdown-it-specific';
+import type { RenderCtx } from '../setup';
+import { buildRenderCtx } from '../setup';
 
 
 // renders wikiRefCases, wikiAttrWithoutCAML, and the markdown-it-specific cases

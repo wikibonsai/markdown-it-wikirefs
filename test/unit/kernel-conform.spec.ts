@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 import * as kernel from '@wikibonsai/kernel-contract';
 
-import { WIKI, TYPE } from '../src/lib/const';
+import { WIKI, TYPE } from '../../src/lib/const';
 
 
 // the local WIKI/TYPE consts match kernel-contract (a devDep only, never imported from src)
