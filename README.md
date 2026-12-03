@@ -59,37 +59,28 @@ The plugin registers one markdown-it rule set per construct. The option resolver
 ```mermaid
 %% wb:diagram system
 %% wb:unbound consumers
-%% wb:pkg wikirefs = wikirefs
 %% wb:role blue = stateless compute
 %% wb:role amber = writes state
-flowchart BT
-    consumers["<b>consumers</b><br/>own the markdown-it instance and its env"]
-
-    plugin["<b>plugin</b><br/>registers the rules the options enable<br/>owns: the option defaults<hr/><i>src/index.ts, src/util/types.ts, src/util/prep-file.ts</i>"]
-
+flowchart TB
     subgraph rules[" "]
         wikiattr["<b>wikiattr</b><br/>block rule and attrbox renderers<br/>owns: env.attrs<hr/><i>src/lib/wikiattr.ts</i>"]
         wikilink["<b>wikilink</b><br/>inline rule and anchor renderers<br/>owns: nothing<hr/><i>src/lib/wikilink.ts</i>"]
         wikiembed["<b>wikiembed</b><br/>inline rule, hoist rule, and embed renderers<br/>owns: nothing<hr/><i>src/lib/wikiembed.ts</i>"]
     end
 
-    wikirefs["<b>wikirefs</b><br/>the wikiref grammar"]
+    plugin["<b>plugin</b><br/>registers the rules the options enable<br/>owns: the option defaults<hr/><i>src/index.ts, src/util/types.ts, src/util/prep-file.ts</i>"]
 
-    consumers -->|"options"| plugin
-    plugin -->|"options"| wikiattr
-    plugin -->|"options"| wikilink
-    plugin -->|"options"| wikiembed
-    consumers -->|"markdown, env"| rules
-    rules -->|"html, metadata calls"| consumers
+    consumers["<b>consumers</b><br/>own the markdown-it instance and its env"]
 
-    wikiattr -.-> wikirefs
-    wikilink -.-> wikirefs
-    wikiembed -.-> wikirefs
+    wikiattr -.->|"options"| plugin
+    wikilink -.->|"options"| plugin
+    wikiembed -.->|"options"| plugin
+    plugin -.->|"options"| consumers
+    rules -.->|"markdown, env in; html, metadata calls out"| consumers
 
     style rules stroke:#5a8fd6,stroke-width:2px,fill:none
     style wikiattr stroke:#c99a2e,stroke-width:2px,fill:none
     style consumers stroke-dasharray:6 4,fill:none
-    style wikirefs stroke-dasharray:6 4,fill:none
 ```
 
 ## Option recommendations
