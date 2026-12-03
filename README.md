@@ -72,11 +72,11 @@ flowchart TB
 
     consumers["<b>consumers</b><br/>own the markdown-it instance and its env"]
 
-    wikiattr -.->|"options"| plugin
-    wikilink -.->|"options"| plugin
-    wikiembed -.->|"options"| plugin
-    plugin -.->|"options in"| consumers
-    rules -.->|"markdown, env in, html, metadata calls out"| consumers
+    wikiattr -.->|"md and merged options in, registered rules out"| plugin
+    wikilink -.->|"md and merged options in, registered rules out"| plugin
+    wikiembed -.->|"md and merged options in, registered rules out"| plugin
+    plugin -.->|"md and options in, registered rules out"| consumers
+    rules -.->|"markdown and env in, html and metadata out"| consumers
 
     style rules stroke:#5a8fd6,stroke-width:2px,fill:none
     style wikiattr stroke:#c99a2e,stroke-width:2px,fill:none
