@@ -30,6 +30,7 @@
     "doc": "doc"
   },
   "dependencies": {
+    "@wikibonsai/kernel-contract": "^0.0.1",
     "@wikibonsai/twine-utils": "^0.0.0",
     "@wikibonsai/wikirefs": "^0.0.14",
     "defu": "^6.1.7"
@@ -40,7 +41,6 @@
   "devDependencies": {
     "@types/markdown-it": "^12.2.3",
     "@types/markdown-it-footnote": "^3.0.0",
-    "@wikibonsai/kernel-contract": "portal:../../base/kernel-contract",
     "@wikibonsai/soil-kit": "portal:../../base/soil-kit/ts",
     "@wikibonsai/wikirefs-spec": "portal:../../base/wikirefs/spec",
     "markdown-it": "^12.3.2",
