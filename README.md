@@ -75,8 +75,8 @@ flowchart TB
     wikiattr -.->|"options"| plugin
     wikilink -.->|"options"| plugin
     wikiembed -.->|"options"| plugin
-    plugin -.->|"options"| consumers
-    rules -.->|"markdown, env in; html, metadata calls out"| consumers
+    plugin -.->|"options in"| consumers
+    rules -.->|"markdown, env in, html, metadata calls out"| consumers
 
     style rules stroke:#5a8fd6,stroke-width:2px,fill:none
     style wikiattr stroke:#c99a2e,stroke-width:2px,fill:none
