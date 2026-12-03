@@ -33,7 +33,7 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   }
   // should execute just after 'markdown-it-caml':
   // [ ..., 'hr', 'caml', 'wikiattr', 'list', ... ]
-  md.block.ruler.before('list', kernel.TERM.CONCRETE.WIKI.ATTR, wikiattr, {
+  md.block.ruler.before('list', kernel.TERM.SOURCE.WIKI.ATTR, wikiattr, {
     alt: [ 'paragraph', 'reference', 'blockquote', 'list', 'attrs' ],  // in case bugs show up: [ 'paragraph', 'reference', 'blockquote', 'list' ]
   });
   // render

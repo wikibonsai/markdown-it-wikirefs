@@ -16,13 +16,13 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   // rulers
 
   // the inline rule runs before 'wikilink' so the leading `!` is consumed here.
-  const wikiLinkRule: any = md.block.ruler.getRules(kernel.TERM.CONCRETE.WIKI.LINK);
+  const wikiLinkRule: any = md.block.ruler.getRules(kernel.TERM.SOURCE.WIKI.LINK);
   if (wikiLinkRule.length === 0) {
-    md.inline.ruler.before('link', kernel.TERM.CONCRETE.WIKI.EMBED, wikiembed);
+    md.inline.ruler.before('link', kernel.TERM.SOURCE.WIKI.EMBED, wikiembed);
   } else {
     md.inline.ruler.before(
-      kernel.TERM.CONCRETE.WIKI.LINK,
-      kernel.TERM.CONCRETE.WIKI.EMBED,
+      kernel.TERM.SOURCE.WIKI.LINK,
+      kernel.TERM.SOURCE.WIKI.EMBED,
       wikiembed,
     );
   }
@@ -168,7 +168,7 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
         // open
         const openTok: Token = new state.Token(
           'wikiembed_open',
-          kernel.TERM.CONCRETE.WIKI.EMBED,
+          kernel.TERM.SOURCE.WIKI.EMBED,
           0,
         );
         openTok.attrSet('filename', filename);
@@ -178,7 +178,7 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
         if (wikirefs.isMedia(filename)) {
           const mediaTok: Token = new state.Token(
             'wikiembed_content_body_media',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           mediaTok.attrSet('filename', filename);
@@ -189,13 +189,13 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
           // title
           const titleOpen: Token = new state.Token(
             'wikiembed_title_open',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           out.push(titleOpen);
           const titleBody: Token = new state.Token(
             'wikiembed_title_body',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           titleBody.attrSet('filename', filename);
@@ -203,14 +203,14 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
           out.push(titleBody);
           const titleClose: Token = new state.Token(
             'wikiembed_title_close',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           out.push(titleClose);
           // link
           const linkOpen: Token = new state.Token(
             'wikiembed_link_open',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           linkOpen.attrSet('filename', filename);
@@ -218,27 +218,27 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
           out.push(linkOpen);
           const linkBody: Token = new state.Token(
             'wikiembed_link_body',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           linkBody.attrSet('filename', filename);
           out.push(linkBody);
           const linkClose: Token = new state.Token(
             'wikiembed_link_close',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           out.push(linkClose);
           // content
           const contentOpen: Token = new state.Token(
             'wikiembed_content_open',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           out.push(contentOpen);
           const contentBody: Token = new state.Token(
             'wikiembed_content_body_md',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           contentBody.attrSet('filename', filename);
@@ -246,7 +246,7 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
           out.push(contentBody);
           const contentClose: Token = new state.Token(
             'wikiembed_content_close',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           out.push(contentClose);
@@ -254,7 +254,7 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
         // close
         const closeTok: Token = new state.Token(
           'wikiembed_close',
-          kernel.TERM.CONCRETE.WIKI.EMBED,
+          kernel.TERM.SOURCE.WIKI.EMBED,
           0,
         );
         closeTok.attrSet('filename', filename);
@@ -264,7 +264,7 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
         if (opts.addEmbed) {
           const metaTok: Token = new state.Token(
             'metadata_wikiembed',
-            kernel.TERM.CONCRETE.WIKI.EMBED,
+            kernel.TERM.SOURCE.WIKI.EMBED,
             0,
           );
           metaTok.attrSet('filename', filename);

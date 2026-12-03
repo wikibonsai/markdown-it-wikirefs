@@ -13,7 +13,7 @@ import type { WikiLinksOptions } from '../util/types';
 export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
 
   // rulers
-  md.inline.ruler.after('link', kernel.TERM.CONCRETE.WIKI.LINK, wikilink);
+  md.inline.ruler.after('link', kernel.TERM.SOURCE.WIKI.LINK, wikilink);
   // render
   md.renderer.rules.metadata_wikilink = metadata_wikilink;
   md.renderer.rules.wikilink_open     = wikilink_open;
@@ -63,7 +63,7 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     let token: Token;
 
     // open //
-    token = state.push('wikilink_open', kernel.TERM.CONCRETE.WIKI.LINK, 0);
+    token = state.push('wikilink_open', kernel.TERM.SOURCE.WIKI.LINK, 0);
     token.attrSet('filename', filenameText);
     if (linkTypeText !== null && linkTypeText !== undefined && linkTypeText.length !== 0) {
       token.attrSet('linktype', linkTypeText);
@@ -82,7 +82,7 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     if (labelText) { token.attrSet('label', labelText); }
 
     // close //
-    token = state.push('wikilink_close', kernel.TERM.CONCRETE.WIKI.LINK, 0);
+    token = state.push('wikilink_close', kernel.TERM.SOURCE.WIKI.LINK, 0);
     // the invalid-header second anchor renders in wikilink_close — it needs the ref
     token.attrSet('filename', filenameText);
     if (headerText !== undefined && headerText.length > 0) {
@@ -91,7 +91,7 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
 
     // metadata
     if (opts.addLink) {
-      token = state.push('metadata_wikilink', kernel.TERM.CONCRETE.WIKI.LINK, 0);
+      token = state.push('metadata_wikilink', kernel.TERM.SOURCE.WIKI.LINK, 0);
       token.attrSet('linktype', linkTypeText);
       token.attrSet('filename', filenameText);
       if (headerText !== undefined && headerText.length > 0) {
