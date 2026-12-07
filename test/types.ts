@@ -1,7 +1,7 @@
 import { WikiRefsOptions } from '../src/util/types';
 
 
-// nested option objects are required; a one-key cssNames override needs the whole tree optional
+/** nested option objects are required; a one-key cssNames override needs the whole tree optional */
 export type DeepPartial<T> = T extends object ? { [P in keyof T]?: DeepPartial<T[P]> } : T;
 
 export interface TestCase {
@@ -12,7 +12,7 @@ export interface TestCase {
   html: string,                // html output
 }
 
-// a config case; the it() title names it
+/** a config case; the it() title names it */
 export interface ConfigCase {
   opts?: DeepPartial<WikiRefsOptions>, // plugin options
   mkdn: string,                        // markdown input

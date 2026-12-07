@@ -2,7 +2,7 @@ import { makeMockOptsForRenderOnly as sharedMockOpts } from '@wikibonsai/wikiref
 
 import type { WikiRefsOptions } from '../src/util/types';
 
-// adapts wikirefs-spec's (filename) resolvers to markdown-it's (env, filename) signature
+/** adapts wikirefs-spec's (filename) resolvers to markdown-it's (env, filename) signature */
 export function makeMockOptsForRenderOnly(opts?: { docTypes?: boolean }): Partial<WikiRefsOptions> {
   const shared = sharedMockOpts();
   return {

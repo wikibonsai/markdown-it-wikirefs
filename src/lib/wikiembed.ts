@@ -10,7 +10,7 @@ import * as wikirefs from '@wikibonsai/wikirefs';
 import type { WikiEmbedsOptions } from '../util/types';
 
 
-/** Registers the wikiembed rules and their embed renderers (note and media). */
+/** registers the wikiembed rules and their embed renderers (note and media) */
 export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
 
   // rulers

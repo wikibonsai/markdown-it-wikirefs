@@ -22,7 +22,9 @@ export interface RenderCtx {
   env: any;
 }
 
-// footnote is loaded for the gfm fixtures; the embed resolver renders fixture content recursively
+/**
+ * footnote is loaded for the gfm fixtures; the embed resolver renders fixture content recursively
+ */
 export function buildRenderCtx(ctxOpts?: { docTypes?: boolean }): RenderCtx {
   const env: any = { absPath: '/tests/fixtures/file-with-wikilink.md' };
   let md: MarkdownIt = markdown().use(footnote as any);
@@ -72,7 +74,7 @@ export function buildRenderCtx(ctxOpts?: { docTypes?: boolean }): RenderCtx {
   return { md, env };
 }
 
-// per-case extraOpts layered over the render-only mock base (defu: extraOpts wins)
+/** per-case extraOpts layered over the render-only mock base (defu: extraOpts wins) */
 export function buildMd(extraOpts: DeepPartial<WikiRefsOptions> = {}): (src: string) => string {
   const opts: Partial<WikiRefsOptions> = defu(extraOpts, makeMockOptsForRenderOnly()) as Partial<WikiRefsOptions>;
   const md: MarkdownIt = markdown().use(wikirefs_plugin, opts);

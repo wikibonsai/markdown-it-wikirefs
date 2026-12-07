@@ -4,8 +4,10 @@ import type { WikiRefsOptions } from '../../src';
 import { buildMd } from '../setup';
 
 
-// metadata hooks: each case asserts the captured call args with the leading env dropped
-// the header arg is the raw header text (unslugified) and is passed even when undefined
+/**
+ * metadata hooks: each case asserts the captured call args with the leading env dropped
+ * the header arg is the raw header text (unslugified) and is passed even when undefined
+ */
 interface MetaCase {
   hook: 'addAttr' | 'addLink' | 'addEmbed';    // metadata option function under test
   mkdn: string;                                // markdown input

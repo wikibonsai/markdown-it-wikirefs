@@ -10,7 +10,7 @@ import { buildRenderCtx } from '../setup';
 
 // renders wikiRefCases, wikiAttrWithoutCAML, and the markdown-it-specific cases
 
-// getCtx returns the per-test md/env; numbering restarts per run() call
+/** getCtx returns the per-test md/env; numbering restarts per run() call */
 function run(
   getCtx: () => RenderCtx,
   contextMsg: string,
@@ -30,7 +30,9 @@ function run(
   });
 }
 
-// adjusts spec html where markdown-it diverges: footnotes, strikethrough, embed whitespace, setext
+/**
+ * adjusts spec html where markdown-it diverges: footnotes, strikethrough, embed whitespace, setext
+ */
 function applyExpectedOverrides(): void {
   wikiRefCases.forEach((testcase: WikiRefTestCase) => {
     // strikethrough: markdown-it outputs <s>, spec may expect <del>

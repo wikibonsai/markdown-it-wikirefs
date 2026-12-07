@@ -1,4 +1,4 @@
-/** Option types for the wikirefs plugin and its per-kind sub-plugins. */
+/** option types for the wikirefs plugin and its per-kind sub-plugins */
 
 import type MarkdownIt from 'markdown-it/lib';
 
@@ -50,13 +50,14 @@ interface OptEmbed {
   errorContent: string;
 }
 
+/** the options the wikirefs plugin takes */
 export interface WikiRefsOptions extends MarkdownIt.Options {
   prepFile?: (env: any) => void;
   // render functions    // function declaration expectations below...
   resolveHtmlText: (env: any, fname: string) => string | undefined;
   resolveHtmlHref: (env: any, fname: string) => string | undefined;
   resolveDocType?: (env: any, fname: string) => string | undefined;
-  // false = invalid header on a valid file (renders the invalid header anchor); else unchanged
+  /** false = invalid header on a valid file (renders the invalid header anchor); else unchanged */
   resolveMkdnHeader?: (env: any, fname: string, header: string) => boolean | undefined;
   // embed-only
   resolveEmbedContent: (env: any, fname: string, hText?: string | undefined) => string | undefined;
@@ -73,13 +74,14 @@ export interface WikiRefsOptions extends MarkdownIt.Options {
   embeds: OptEmbed;
 }
 
+/** the options the `wikiattrs` sub-plugin takes */
 export interface WikiAttrsOptions extends MarkdownIt.Options {
   prepFile?: (env: any) => void;
   // render functions    // function declaration expectations below...
   resolveHtmlText: (env: any, fname: string) => string | undefined;
   resolveHtmlHref: (env: any, fname: string) => string | undefined;
   resolveDocType?: (env: any, fname: string) => string | undefined;
-  // false = invalid header on a valid file (renders the invalid header anchor); else unchanged
+  /** false = invalid header on a valid file (renders the invalid header anchor); else unchanged */
   resolveMkdnHeader?: (env: any, fname: string, header: string) => boolean | undefined;
   // metadata functions
   addAttr?: (env: any, attrtype: string, fname: string) => void;
@@ -90,13 +92,14 @@ export interface WikiAttrsOptions extends MarkdownIt.Options {
   attrs: OptAttr;
 }
 
+/** the options the `wikilinks` sub-plugin takes */
 export interface WikiLinksOptions extends MarkdownIt.Options {
   prepFile?: (env: any) => void;
   // render functions    // function declaration expectations below...
   resolveHtmlText: (env: any, fname: string) => string | undefined;
   resolveHtmlHref: (env: any, fname: string) => string | undefined;
   resolveDocType?: (env: any, fname: string) => string | undefined;
-  // false = invalid header on a valid file (renders the invalid header anchor); else unchanged
+  /** false = invalid header on a valid file (renders the invalid header anchor); else unchanged */
   resolveMkdnHeader?: (env: any, fname: string, header: string) => boolean | undefined;
   // metadata functions
   addLink?: (env: any, linktype: string, fname: string, header?: string) => void;
@@ -107,13 +110,14 @@ export interface WikiLinksOptions extends MarkdownIt.Options {
   links: OptLink;
 }
 
+/** the options the `wikiembeds` sub-plugin takes */
 export interface WikiEmbedsOptions extends MarkdownIt.Options {
   prepFile?: (env: any) => void;
   // render functions    // function declaration expectations below...
   resolveHtmlText: (env: any, fname: string) => string | undefined;
   resolveHtmlHref: (env: any, fname: string) => string | undefined;
   resolveDocType?: (env: any, fname: string) => string | undefined;
-  // false = invalid header on a valid file (renders the invalid header anchor); else unchanged
+  /** false = invalid header on a valid file (renders the invalid header anchor); else unchanged */
   resolveMkdnHeader?: (env: any, fname: string, header: string) => boolean | undefined;
   resolveEmbedContent: (env: any, fname: string, hText?: string | undefined) => string | undefined;
   // metadata functions

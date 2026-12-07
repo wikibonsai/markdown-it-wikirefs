@@ -10,14 +10,14 @@ import * as wikirefs from '@wikibonsai/wikirefs';
 import type { WikiAttrsOptions } from '../util/types';
 
 
-// a wiki-valued attr as it lands in env.attrs
+/** a wiki-valued attr as it lands in env.attrs */
 interface AttrWikiData {
   type: 'wiki';
   filename: string;
 }
 
 
-/** Registers the wikiattr block rule and its attrbox renderers. */
+/** registers the wikiattr block rule and its attrbox renderers */
 export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
 
   // rulers

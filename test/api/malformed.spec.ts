@@ -4,8 +4,10 @@ import type { RenderCtx } from '../setup';
 import { buildRenderCtx } from '../setup';
 
 
-// failure tier: broken input never throws and always renders a string
-// passthrough fragments are checked with includes, not full-html equality
+/**
+ * failure tier: broken input never throws and always renders a string
+ * passthrough fragments are checked with includes, not full-html equality
+ */
 interface MalformedCase {
   mkdn: string;
   passthrough?: string[];      // fragments the output must contain, in render order

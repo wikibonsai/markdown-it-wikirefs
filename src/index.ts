@@ -19,7 +19,7 @@ import { wikiembeds } from './lib/wikiembed';
 
 // export
 
-/** markdown-it plugin: parses wikiattrs, wikilinks, and wikiembeds into wiki html. */
+/** markdown-it plugin: parses wikiattrs, wikilinks, and wikiembeds into wiki html */
 function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void {
   // opts
   const defaults: WikiRefsOptions = {

@@ -9,7 +9,7 @@ import * as wikirefs from '@wikibonsai/wikirefs';
 import type { WikiLinksOptions } from '../util/types';
 
 
-/** Registers the wikilink inline rule and its link renderers. */
+/** registers the wikilink inline rule and its link renderers */
 export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
 
   // rulers
