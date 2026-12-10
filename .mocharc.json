@@ -1,6 +1,0 @@
-{
-  "extension": ["ts"],
-  "recursive": true,
-  "ignore": ["test/**/!(*.spec).ts"],
-  "require": "ts-node/register"
-}

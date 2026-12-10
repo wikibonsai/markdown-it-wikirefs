@@ -7,10 +7,14 @@
 import assert from 'node:assert/strict';
 import type MarkdownIt from 'markdown-it';
 import markdown from 'markdown-it';
-import wikirefs_plugin from '../../dist/index.cjs.js';
+// the cjs build has no declaration file of its own; dist/index.d.ts types the package
+// @ts-expect-error: no declaration file for the cjs build
+import wikirefs_cjs from '../../dist/index.cjs.js';
+import type wikirefs_types from '../../dist/index';
 
 // setup
 
+const wikirefs_plugin: typeof wikirefs_types = wikirefs_cjs;
 let md: MarkdownIt;
 
 describe('cjs build', () => {
