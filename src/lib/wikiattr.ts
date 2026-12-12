@@ -292,8 +292,10 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     const filename: string | null = token.attrGet('val');
     if (filename === null) { return '<dd>filename error</dd>\n'; }
     const htmlHref: string | undefined = opts.resolveHtmlHref(env, filename);
+    /* eslint-disable @stylistic/max-len */
     const htmlText: string | undefined = opts.resolveHtmlText(env, filename) ? opts.resolveHtmlText(env, filename) : filename;
     const doctype : string | undefined = opts.resolveDocType                 ? opts.resolveDocType(env, filename)  : '';
+    /* eslint-enable @stylistic/max-len */
     // render
     // invalid
     if (htmlHref === undefined) {

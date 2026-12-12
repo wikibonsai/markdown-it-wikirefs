@@ -15,25 +15,46 @@ describe('config; resolvers', () => {
   context('resolver functions', () => {
 
     it('resolveHtmlHref; valid', testResolver({
-      opts: { resolveHtmlHref: (_e: any, f: string): string | undefined => f.startsWith('zombie') ? undefined : '/' + f },
+      opts: {
+        resolveHtmlHref: (_e: any, f: string): string | undefined =>
+            f.startsWith('zombie')
+          ? undefined
+          : '/' + f,
+      },
       mkdn: '[[real-note]]\n',
       html: '<p><a class="wiki link" href="/real-note" data-href="/real-note">real-note</a></p>\n',
     }));
 
     it('resolveHtmlHref; zombie', testResolver({
-      opts: { resolveHtmlHref: (_e: any, f: string): string | undefined => f.startsWith('zombie') ? undefined : '/' + f },
+      opts: {
+        resolveHtmlHref: (_e: any, f: string): string | undefined =>
+            f.startsWith('zombie')
+          ? undefined
+          : '/' + f,
+      },
       mkdn: '[[zombie-x]]\n',
       html: '<p><a class="wiki link invalid">[[zombie-x]]</a></p>\n',
     }));
 
     it('resolveHtmlText', testResolver({
-      opts: { resolveHtmlText: (_e: any, f: string): string => f.startsWith('zombie') ? f : 'Title ' + f },
+      opts: {
+        resolveHtmlText: (_e: any, f: string): string =>
+            f.startsWith('zombie')
+          ? f
+          : 'Title ' + f,
+      },
       mkdn: '[[fname-a]]\n',
-      html: '<p><a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">Title fname-a</a></p>\n',
+      html:
+        '<p><a class="wiki link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">Title fname-a</a></p>\n',
     }));
 
     it('resolveDocType', testResolver({
-      opts: { resolveDocType: (_e: any, f: string): string | undefined => f.startsWith('zombie') ? undefined : 'note' },
+      opts: {
+        resolveDocType: (_e: any, f: string): string | undefined =>
+            f.startsWith('zombie')
+          ? undefined
+          : 'note',
+      },
       mkdn: ':attrtype::[[fname-a]]\n',
       html: '<aside class="attrbox">\n'
           +   '<dl>\n'
@@ -59,7 +80,9 @@ describe('config; resolvers', () => {
     }));
 
     it('resolveEmbedContent', testResolver({
-      opts: { resolveEmbedContent: (_e: any, f: string): string | undefined => 'Embed content for ' + f },
+      opts: {
+        resolveEmbedContent: (_e: any, f: string): string | undefined => 'Embed content for ' + f,
+      },
       mkdn: '![[fname-a]]\n',
       html: '<article class="embed-wrapper">\n'
           +   '<div class="embed-title">\n'

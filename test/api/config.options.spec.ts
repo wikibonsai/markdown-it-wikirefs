@@ -165,10 +165,16 @@ describe('config; options', () => {
       calls = [];
     });
 
-    const record = (name: string) => (_env: unknown, ...args: unknown[]): void => { calls.push([name, ...args]); };
+    const record = (name: string): ((_env: unknown, ...args: unknown[]) => void) =>
+      (_env: unknown, ...args: unknown[]): void => {
+        calls.push([name, ...args]);
+      };
 
     const testCalls = (params: CallCase) => (): void => {
-      const md: MarkdownIt = markdown().use(wikirefs_plugin, { ...makeMockOptsForRenderOnly(), ...params.opts });
+      const md: MarkdownIt = markdown().use(wikirefs_plugin, {
+        ...makeMockOptsForRenderOnly(),
+        ...params.opts,
+      });
       md.render(params.mkdn, params.env);
       assert.deepStrictEqual(calls, params.calls);
     };
@@ -243,10 +249,13 @@ describe('config; options', () => {
       assert.strictEqual(md.render(params.mkdn), params.html);
     };
 
-    it('an \'attrs\' block rule is present; wikirefs consumes the attr line and leaves the attrbox to it', testCamlOwned({
-      mkdn: ':attrtype::[[fname-a]]\n',
-      html: '',
-    }));
+    it(
+      "an 'attrs' block rule is present; wikirefs consumes the attr line and leaves the attrbox to it",
+      testCamlOwned({
+        mkdn: ':attrtype::[[fname-a]]\n',
+        html: '',
+      }),
+    );
 
   });
 

@@ -51,7 +51,9 @@ export function buildRenderCtx(ctxOpts?: { docTypes?: boolean }): RenderCtx {
       }
       rEnv.cycleStack.push(filename);
       // get content
-      const fakeFile: TestFileData | undefined = fileDataMap.find((fileData: TestFileData) => fileData.filename === filename);
+      const fakeFile: TestFileData | undefined = fileDataMap.find(
+        (fileData: TestFileData) => fileData.filename === filename,
+      );
       let mkdnContent: string | undefined = fakeFile ? fakeFile.content : undefined;
       if (mkdnContent !== undefined && hText !== undefined && hText.length > 0) {
         mkdnContent = twine.getHeaderSection(hText, mkdnContent);
@@ -76,7 +78,10 @@ export function buildRenderCtx(ctxOpts?: { docTypes?: boolean }): RenderCtx {
 
 /** per-case extraOpts layered over the render-only mock base (defu: extraOpts wins) */
 export function buildMd(extraOpts: DeepPartial<WikiRefsOptions> = {}): (src: string) => string {
-  const opts: Partial<WikiRefsOptions> = defu(extraOpts, makeMockOptsForRenderOnly()) as Partial<WikiRefsOptions>;
+  const opts: Partial<WikiRefsOptions> = defu(
+    extraOpts,
+    makeMockOptsForRenderOnly(),
+  ) as Partial<WikiRefsOptions>;
   const md: MarkdownIt = markdown().use(wikirefs_plugin, opts);
   return (src: string): string => md.render(src);
 }

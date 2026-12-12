@@ -350,8 +350,10 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const header    : string | null = token.attrGet('header');
     if (filename === null) { return 'filename error'; }
     let htmlHref: string | undefined = opts.resolveHtmlHref(env, filename);
+    /* eslint-disable @stylistic/max-len */
     const htmlText: string | undefined = opts.resolveHtmlText(env, filename) ? opts.resolveHtmlText(env, filename) : filename;
     const doctype: string | undefined  = opts.resolveDocType                 ? opts.resolveDocType(env, filename)  : '';
+    /* eslint-enable @stylistic/max-len */
     // render
     if (htmlHref === undefined) {
       return `<a class="${opts.cssNames.wiki} ${opts.cssNames.embed} ${opts.cssNames.invalid}">\n`
@@ -450,7 +452,11 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     const filename : string | null = token.attrGet('filename');
     if (filename === null) { return opts.embeds.errorContent + '\'' + filename + '\''; }
     const hText: string | null = token.attrGet('header');
-    const htmlContent: string | undefined = opts.resolveEmbedContent(env, filename, hText ?? undefined);
+    const htmlContent: string | undefined = opts.resolveEmbedContent(
+      env,
+      filename,
+      hText ?? undefined,
+    );
     // render
     token.content = htmlContent ? htmlContent : opts.embeds.errorContent + '\'' + filename + '\'';
     // exactly one trailing newline (a raw sentinel like 'cycle detected' has none)
@@ -471,7 +477,9 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     // note-derived strings land in attributes/text -- escape at the render boundary
     const filenameSlug: string = twine.escapeHTML(filename.trim().toLowerCase().replace(/ /g, '-'));
     const rawHref: string | undefined = opts.resolveHtmlHref(env, filename);
-    const htmlHref: string | undefined = (rawHref !== undefined) ? twine.escapeHTML(rawHref) : undefined;
+    const htmlHref: string | undefined = (rawHref !== undefined)
+                                       ? twine.escapeHTML(rawHref)
+                                       : undefined;
     const mediaExt: string = twine.extname(filename).toLowerCase();
     const mime: string = twine.extname(filename).replace('.', '').toLowerCase();
     const label: string | null = token.attrGet('label');
@@ -497,19 +505,22 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     // audio
     } else if (twine.AUDIO_EXTS.has(mediaExt)) {
       content += htmlHref
-               ? `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}" src="${htmlHref}">`
+               ? `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}"`
+               +   ` src="${htmlHref}">`
                + '</audio>\n'
                : `<audio class="${opts.cssNames.embedAudio}" controls type="audio/${mime}">`
                + '</audio>\n';
     // image (with alt attribute)
     } else if (twine.IMAGE_EXTS.has(mediaExt)) {
       content += htmlHref
-               ? `<img class="${opts.cssNames.embedImage}" src="${htmlHref}" alt="${filenameSlug}">\n`
+               ? `<img class="${opts.cssNames.embedImage}" src="${htmlHref}"`
+               +   ` alt="${filenameSlug}">\n`
                : `<img class="${opts.cssNames.embedImage}" alt="${filenameSlug}">\n`;
     // video
     } else if (twine.VIDEO_EXTS.has(mediaExt)) {
       content += htmlHref
-               ? `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}" src="${htmlHref}">`
+               ? `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}"`
+               +   ` src="${htmlHref}">`
                + '</video>\n'
                : `<video class="${opts.cssNames.embedVideo}" controls type="video/${mime}">`
                + '</video>\n';
@@ -555,8 +566,12 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
     if (filename === null) { return 'filename error'; }
     const header: string | null = token.attrGet('header');
     let htmlHref: string | undefined = opts.resolveHtmlHref(env, filename);
-    const htmlText: string | undefined = opts.resolveHtmlText(env, filename) ? opts.resolveHtmlText(env, filename) : filename;
-    const doctype: string | undefined  = opts.resolveDocType ? opts.resolveDocType(env, filename) : '';
+    const htmlText: string | undefined = opts.resolveHtmlText(env, filename)
+                                       ? opts.resolveHtmlText(env, filename)
+                                       : filename;
+    const doctype: string | undefined = opts.resolveDocType
+                                      ? opts.resolveDocType(env, filename)
+                                      : '';
     // invalid -> raw display (matches wikilink)
     if (htmlHref === undefined) {
       return `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">`

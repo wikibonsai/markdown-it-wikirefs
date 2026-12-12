@@ -27,7 +27,10 @@ describe('config; css class names', () => {
     }));
 
     it('invalid', testCss({
-      opts: { cssNames: { invalid: 'custom-invalid' }, resolveHtmlHref: (): string | undefined => undefined },
+      opts: {
+        cssNames: { invalid: 'custom-invalid' },
+        resolveHtmlHref: (): string | undefined => undefined,
+      },
       mkdn: ':attrtype::[[fname-a]]\n',
       html: '<aside class="attrbox">\n'
           +   '<dl>\n'
@@ -55,7 +58,8 @@ describe('config; css class names', () => {
     it('link', testCss({
       opts: { cssNames: { link: 'custom-link' } },
       mkdn: '[[fname-a]]\n',
-      html: '<p><a class="wiki custom-link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></p>\n',
+      html:
+        '<p><a class="wiki custom-link" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></p>\n',
     }));
 
     it('type', testCss({
@@ -103,7 +107,10 @@ describe('config; css class names', () => {
     }));
 
     it('doctype', testCss({
-      opts: { cssNames: { doctype: 'custom-doctype__' }, resolveDocType: (): string | undefined => 'note' },
+      opts: {
+        cssNames: { doctype: 'custom-doctype__' },
+        resolveDocType: (): string | undefined => 'note',
+      },
       mkdn: ':attrtype::[[fname-a]]\n',
       html: '<aside class="attrbox">\n'
           +   '<dl>\n'

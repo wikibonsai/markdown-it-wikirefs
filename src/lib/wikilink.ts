@@ -143,14 +143,17 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
   ): string {
     // load
     const token: Token | null = tokens[index];
-    const invalidOpen: string = `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">`;
+    const invalidOpen: string =
+      `<a class="${opts.cssNames.wiki} ${opts.cssNames.link} ${opts.cssNames.invalid}">`;
     if (token === null) { return invalidOpen; }
     const filename: string | null = token.attrGet('filename');
     const linktype: string | null = token.attrGet('linktype');
     const header: string | null = token.attrGet('header');
     if (filename === null) { return invalidOpen; }
     let htmlHref: string | undefined = opts.resolveHtmlHref(env, filename);
-    const doctype: string | undefined  = opts.resolveDocType ? opts.resolveDocType(env, filename)  : '';
+    const doctype: string | undefined = opts.resolveDocType
+                                      ? opts.resolveDocType(env, filename)
+                                      : '';
     // render
     // invalid
     if (htmlHref === undefined) {
@@ -238,7 +241,9 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
     const htmlHref: string | undefined = opts.resolveHtmlHref(env, filename as string);
     if (!htmlHref) { return '</a>'; }
     const cssNames: any = opts.cssNames || {};
-    const fullHref: string = twine.escapeHTML(opts.baseUrl + htmlHref + '#' + twine.slugify(header as string));
+    const fullHref: string = twine.escapeHTML(
+      opts.baseUrl + htmlHref + '#' + twine.slugify(header as string),
+    );
     return '</a>'
          + `<a class="${cssNames.wiki || 'wiki'} ${cssNames.header || 'header'} ${cssNames.invalid || 'invalid'}"`
          +   ` href="${fullHref}"`

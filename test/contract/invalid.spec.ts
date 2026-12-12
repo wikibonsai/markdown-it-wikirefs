@@ -20,7 +20,8 @@ const unresolved = (): undefined => undefined;
 describe('contract; invalid refs', () => {
 
   const testInvalid = (params: InvalidCase) => (): void => {
-    const actlHtml: string = markdown().use(wikirefs_plugin, params.opts as WikiRefsOptions).render(params.mkdn);
+    const actlHtml: string = markdown().use(wikirefs_plugin, params.opts as WikiRefsOptions)
+                                       .render(params.mkdn);
     assert.strictEqual(actlHtml, params.html);
   };
 

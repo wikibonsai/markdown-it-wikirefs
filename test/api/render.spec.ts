@@ -112,7 +112,10 @@ function applyExpectedOverrides(): void {
           + '</section>\n';
         }
         // wikiattrs not allowed inside
-        if (testcase.descr === 'mixed; fall-through; wikiattr -> wikilink; prefixed; w/ other mkdn constructs; nested; gfm; footnote') {
+        if (
+          testcase.descr ===
+            'mixed; fall-through; wikiattr -> wikilink; prefixed; w/ other mkdn constructs; nested; gfm; footnote'
+        ) {
           testcase.html =
             '<p><sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>\n'
           + '<hr class="footnotes-sep">\n'
@@ -132,7 +135,10 @@ function applyExpectedOverrides(): void {
           +   '</ol>\n'
           + '</section>\n';
         }
-        if (testcase.descr === 'mixed; fall-through; wikiattr -> wikilink; unprefixed; w/ other mkdn constructs; nested; gfm; footnote') {
+        if (
+          testcase.descr ===
+            'mixed; fall-through; wikiattr -> wikilink; unprefixed; w/ other mkdn constructs; nested; gfm; footnote'
+        ) {
           testcase.html =
             '<p><sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>\n'
           + '<hr class="footnotes-sep">\n'
@@ -191,7 +197,10 @@ function applyExpectedOverrides(): void {
           +   '</div>\n'
           + '</article>\n';
     }
-    if (testcase.descr === 'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote') {
+    if (
+      testcase.descr ===
+        'wikiembed; mkdn; w/ other mkdn constructs; header; gfm; section w/ footnote'
+    ) {
       testcase.html =
             '<article class="embed-wrapper">\n'
           +   '<div class="embed-title">\n'
@@ -256,7 +265,9 @@ describe('render', () => {
           'wikiattr; prefixed; w/ other mkdn constructs; near blockquotes; immediate after',
           'wikiattr; unprefixed; w/ other mkdn constructs; near blockquotes; immediate after',
         ];
-        const skipFailing: boolean = !failingTests.some((descr: string) => descr === testcase.descr);
+        const skipFailing: boolean = !failingTests.some(
+          (descr: string) => descr === testcase.descr,
+        );
         return skipFailing;
       }));
       run(() => ctx, 'wiki attrs (no caml — wikirefs handles the primitive)', wikiAttrWithoutCAML);

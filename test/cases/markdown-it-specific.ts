@@ -11,7 +11,8 @@ export const markdownItCases: TestCase[] = [
   {
     descr: 'markdown-it-specific; wikilink; typed; w/ stop chars; kebab-case',
     mkdn: ':link-type::[[fname-a]].',
-    html: '<p><a class="wiki link type reftype__link-type" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
+    html:
+      '<p><a class="wiki link type reftype__link-type" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
   },
   {
     descr: 'markdown-it-specific; wikilink; typed; w/ stop chars; kebab-case; multi',
@@ -26,12 +27,14 @@ export const markdownItCases: TestCase[] = [
   {
     descr: 'markdown-it-specific; wikilink; typed; w/ stop chars; snake_case',
     mkdn: ':link_type::[[fname-a]].',
-    html: '<p><a class="wiki link type reftype__link_type" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
+    html:
+      '<p><a class="wiki link type reftype__link_type" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
   },
   {
     descr: 'markdown-it-specific; wikilink; typed; w/ stop chars; & (rm\'d because slugify)',
     mkdn: ':link&type::[[fname-a]].',
-    html: '<p><a class="wiki link type reftype__linktype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
+    html:
+      '<p><a class="wiki link type reftype__linktype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>.</p>\n',
   },
   {
     descr: 'markdown-it-specific; wikilink; typed; labelled w/ [single brackets]',

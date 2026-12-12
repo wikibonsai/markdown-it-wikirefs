@@ -17,7 +17,8 @@ interface EdgeCase {
 describe('contract; edge', () => {
 
   const testEdge = (params: EdgeCase) => (): void => {
-    const actlHtml: string = markdown().use(wikirefs_plugin, params.opts as WikiRefsOptions).render(params.mkdn);
+    const actlHtml: string = markdown().use(wikirefs_plugin, params.opts as WikiRefsOptions)
+                                       .render(params.mkdn);
     assert.strictEqual(actlHtml, params.html);
   };
 
@@ -86,13 +87,15 @@ describe('contract; edge', () => {
 
     it('heading; header; the wikilink href takes the slugified header', testEdge({
       mkdn: '# ![[fname-a#Some Header]]\n',
-      html: '<h1><a class="wiki link" href="/fname-a#some-header" data-href="/fname-a#some-header">fname a</a></h1>\n',
+      html:
+        '<h1><a class="wiki link" href="/fname-a#some-header" data-href="/fname-a#some-header">fname a</a></h1>\n',
     }));
 
     it('heading; doctype; the wikilink takes the doctype class', testEdge({
       opts: { resolveDocType: (): string => 'Book Note' },
       mkdn: '# ![[fname-a]]\n',
-      html: '<h1><a class="wiki link doctype__book-note" href="/fname-a" data-href="/fname-a">fname a</a></h1>\n',
+      html:
+        '<h1><a class="wiki link doctype__book-note" href="/fname-a" data-href="/fname-a">fname a</a></h1>\n',
     }));
 
     it('heading; unresolved href; the raw embed text shows', testEdge({
@@ -126,13 +129,15 @@ describe('contract; edge', () => {
     it('resolved href; quotes and brackets are escaped', testEdge({
       opts: { resolveHtmlHref: (): string => '/"><script>' },
       mkdn: '[[fname-a]]\n',
-      html: '<p><a class="wiki link" href="/&quot;&gt;&lt;script&gt;" data-href="/&quot;&gt;&lt;script&gt;">fname a</a></p>\n',
+      html:
+        '<p><a class="wiki link" href="/&quot;&gt;&lt;script&gt;" data-href="/&quot;&gt;&lt;script&gt;">fname a</a></p>\n',
     }));
 
     it('resolved text; markup is escaped', testEdge({
       opts: { resolveHtmlText: (): string => '<b>bold</b>' },
       mkdn: '[[fname-a]]\n',
-      html: '<p><a class="wiki link" href="/fname-a" data-href="/fname-a">&lt;b&gt;bold&lt;/b&gt;</a></p>\n',
+      html:
+        '<p><a class="wiki link" href="/fname-a" data-href="/fname-a">&lt;b&gt;bold&lt;/b&gt;</a></p>\n',
     }));
 
   });

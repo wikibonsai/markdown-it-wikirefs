@@ -18,7 +18,8 @@ interface RenderCase {
 describe('contract; render', () => {
 
   const testRender = (params: RenderCase) => (): void => {
-    const actlHtml: string = markdown().use(wikirefs_plugin, params.opts as WikiRefsOptions).render(params.mkdn);
+    const actlHtml: string = markdown().use(wikirefs_plugin, params.opts as WikiRefsOptions)
+                                       .render(params.mkdn);
     assert.strictEqual(actlHtml, params.html);
   };
 
@@ -31,7 +32,8 @@ describe('contract; render', () => {
 
     it('wikilink; typed', testRender({
       mkdn: ':linktype::[[fname-a]].',
-      html: '<p><a class="wiki link type reftype__linktype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>\n',
+      html:
+        '<p><a class="wiki link type reftype__linktype" href="/fname-a" data-href="/fname-a">fname a</a>.</p>\n',
     }));
 
     it('wikilink; labelled; the label is the text', testRender({
@@ -41,12 +43,14 @@ describe('contract; render', () => {
 
     it('wikilink; header; the href takes the slugified header', testRender({
       mkdn: '[[fname-a#Some Header]]\n',
-      html: '<p><a class="wiki link" href="/fname-a#some-header" data-href="/fname-a#some-header">fname a</a></p>\n',
+      html:
+        '<p><a class="wiki link" href="/fname-a#some-header" data-href="/fname-a#some-header">fname a</a></p>\n',
     }));
 
     it('wikilink; media filename; the href keeps the extension', testRender({
       mkdn: '[[some-file.png]]\n',
-      html: '<p><a class="wiki link" href="/some-file.png" data-href="/some-file.png">some file.png</a></p>\n',
+      html:
+        '<p><a class="wiki link" href="/some-file.png" data-href="/some-file.png">some file.png</a></p>\n',
     }));
 
     it('wikiattr; single value', testRender({
@@ -193,7 +197,8 @@ describe('contract; render', () => {
         resolveDocType: (): string => 'Book Note',
       },
       mkdn: '[[fname-a]]\n',
-      html: '<p><a class="wiki link doctype__book-note" href="/notes/fname-a" data-href="/notes/fname-a">Title of fname-a</a></p>\n',
+      html:
+        '<p><a class="wiki link doctype__book-note" href="/notes/fname-a" data-href="/notes/fname-a">Title of fname-a</a></p>\n',
     }));
 
     it('wikiembed; mkdn; resolved content renders inside the embed', testRender({

@@ -29,7 +29,10 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
       fname = fname.replace(extname, '');
       return '/' + twine.slugify(fname) + extname;
     },
-    resolveEmbedContent: (env: any, fname: string, hText?: string | undefined) => hText ? fname + ' content at ' + hText : fname + ' content',
+    resolveEmbedContent: (env: any, fname: string, hText?: string | undefined) =>
+        hText
+      ? fname + ' content at ' + hText
+      : fname + ' content',
     baseUrl: '',
     cssNames: {
       // wiki

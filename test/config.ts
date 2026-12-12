@@ -5,6 +5,7 @@ import type { WikiRefsOptions } from '../src/util/types';
 /** adapts wikirefs-spec's (filename) resolvers to markdown-it's (env, filename) signature */
 export function makeMockOptsForRenderOnly(opts?: { docTypes?: boolean }): Partial<WikiRefsOptions> {
   const shared = sharedMockOpts();
+  /* eslint-disable @stylistic/max-len */
   return {
     resolveHtmlText: (_env: any, filename: string): (string | undefined) => shared.resolveHtmlText(filename),
     resolveHtmlHref: (_env: any, filename: string): (string | undefined) => shared.resolveHtmlHref(filename),
@@ -14,4 +15,5 @@ export function makeMockOptsForRenderOnly(opts?: { docTypes?: boolean }): Partia
       resolveDocType: (_env: any, filename: string): (string | undefined) => shared.resolveDocType(filename),
     } : {}),
   };
+  /* eslint-enable @stylistic/max-len */
 }
