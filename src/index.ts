@@ -7,6 +7,7 @@ import * as wikirefs from '@wikibonsai/wikirefs';
 
 import type {
   WikiRefsOptions,
+  WikiRefsOptionOverrides,
   WikiAttrsOptions,
   WikiLinksOptions,
   WikiEmbedsOptions,
@@ -20,7 +21,7 @@ import { wikiembeds } from './lib/wikiembed';
 // export
 
 /** markdown-it plugin: parses wikiattrs, wikilinks, and wikiembeds into wiki html */
-function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void {
+function wikirefs_plugin(md: MarkdownIt, opts?: WikiRefsOptionOverrides): void {
   // opts
   const defaults: WikiRefsOptions = {
     resolveHtmlText: (env: any, fname: string) => fname.replace(/-/g, ' '),
@@ -95,6 +96,7 @@ function wikirefs_plugin(md: MarkdownIt, opts?: Partial<WikiRefsOptions>): void 
 
 export type {
   WikiRefsOptions,
+  WikiRefsOptionOverrides,
   WikiAttrsOptions,
   WikiLinksOptions,
   WikiEmbedsOptions,
