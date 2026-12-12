@@ -12,7 +12,7 @@ import type {
 /** Runs `prepFile` before any other render rule (e.g. flush the file's index entry). */
 export const prep_file = (
   md: MarkdownIt,
-  opts: (Partial<WikiRefsOptions> | Partial<WikiAttrsOptions> | Partial<WikiLinksOptions>),
+  opts: (WikiRefsOptions | WikiAttrsOptions | WikiLinksOptions),
 ): void => {
 
   // insert the 'prep_file' token after all wikirefs have been tokenized.
