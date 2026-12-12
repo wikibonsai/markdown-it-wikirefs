@@ -428,7 +428,8 @@ export const wikiembeds = (md: MarkdownIt, opts: WikiEmbedsOptions): void => {
   }
 
   function wikiembed_link_close(): string {
-    return '</a>\n</div>\n';
+    return '</a>\n'
+         + '</div>\n';
   }
 
   // content

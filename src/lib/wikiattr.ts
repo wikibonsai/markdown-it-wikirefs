@@ -340,6 +340,8 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
     env?: any,
   ): string {
     delete env.cur_attr_type;
-    return '</div>\n</dl>\n</aside>\n';
+    return '</div>\n'
+         + '</dl>\n'
+         + '</aside>\n';
   }
 };
