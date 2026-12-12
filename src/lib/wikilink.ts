@@ -129,11 +129,15 @@ export const wikilinks = (md: MarkdownIt, opts: WikiLinksOptions): void => {
 
   // typed
   //
-  // <a class="wiki link type linktype doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
+  // <a class="wiki link type linktype doctype"
+  //    href="/tests/fixtures/fname-a"
+  //    data-href="/tests/fixtures/fname-a">title a</a>
   //
   // untyped
   //
-  // <a class="wiki link doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a>
+  // <a class="wiki link doctype"
+  //    href="/tests/fixtures/fname-a"
+  //    data-href="/tests/fixtures/fname-a">title a</a>
 
   function wikilink_open(
     tokens: Token[],

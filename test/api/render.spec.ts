@@ -161,7 +161,8 @@ function applyExpectedOverrides(): void {
         }
       }
     }
-    // full-doc embed: spec expects \n\n between blocks; we output single \n — override to match impl
+    // full-doc embed: spec expects \n\n between blocks; we output single \n,
+    // so override to match impl
     if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; empty (full-doc embed)') {
       testcase.html = testcase.html.replace('</p>\n'
                                           + '\n'
@@ -229,7 +230,8 @@ function applyExpectedOverrides(): void {
           +   '</div>\n'
           + '</article>\n';
     }
-    // setext header section: we include content under setext h2 (no ATX match); override to match impl
+    // setext header section: we include content under setext h2 (no ATX match);
+    // override to match impl
     if (testcase.descr === 'wikiembed; w/ other mkdn constructs; header; setext h1 (=)') {
       testcase.html = testcase.html.replace(
         '<p>body for setext h1.</p>\n'

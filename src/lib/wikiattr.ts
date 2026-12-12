@@ -34,7 +34,8 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   // should execute just after 'markdown-it-caml':
   // [ ..., 'hr', 'caml', 'wikiattr', 'list', ... ]
   md.block.ruler.before('list', kernel.TERM.SOURCE.WIKI.ATTR, wikiattr, {
-    alt: [ 'paragraph', 'reference', 'blockquote', 'list', 'attrs' ],  // in case bugs show up: [ 'paragraph', 'reference', 'blockquote', 'list' ]
+    // in case bugs show up: [ 'paragraph', 'reference', 'blockquote', 'list' ]
+    alt: [ 'paragraph', 'reference', 'blockquote', 'list', 'attrs' ],
   });
   // render
   md.renderer.rules.metadata_wikiattr = metadata_wikiattr;
@@ -159,7 +160,8 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
         const tok: Token = new state.Token('metadata_wikiattr', '', 0);
         state.tokens.push(tok);
         tok.attrSet('key', attrTypeText);
-        // note: tokens technically should only accept 'string' or 'null'...but an array of strings works so nicely here...
+        // note: tokens technically should only accept 'string' or 'null'...
+        // but an array of strings works so nicely here...
         tok.attrSet('vals', state.env.attrs[attrTypeText].map((item: any) => item.filename));
       }
 
@@ -221,7 +223,8 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   ): string {
     const token: Token = tokens[index];
     const attrtype: string | null = token.attrGet('key');
-    // @ts-expect-error: forcing array -- technically not supposed to, but it works so nicely here (see note above)
+    // technically not supposed to, but it works so nicely here (see note above)
+    // @ts-expect-error: forcing array
     const filenames: string[] | null = token.attrGet('vals');
     if (attrtype && filenames && opts.addAttr) {
       for (const filename of filenames) {
@@ -238,9 +241,9 @@ export const wikiattrs = (md: MarkdownIt, opts: WikiAttrsOptions): void => {
   // <aside class="attrbox">
   //    <dl>
   //      <dt>attrtype</dt>
-  //        <dd><a class="attr wiki attrtype doctype" href="/tests/fixtures/fname-a" data-href="/tests/fixtures/fname-a">title a</a></dd>
-  //        <dd><a class="attr wiki attrtype doctype" href="/tests/fixtures/fname-b" data-href="/tests/fixtures/fname-b">title b</a></dd>
-  //        <dd><a class="attr wiki attrtype doctype" href="/tests/fixtures/fname-c" data-href="/tests/fixtures/fname-c">title c</a></dd>
+  //        <dd><a class="attr wiki attrtype doctype"
+  //               href="/tests/fixtures/fname-a"
+  //               data-href="/tests/fixtures/fname-a">title a</a></dd>
   //        ...
   //    </dl>
   // </aside>
