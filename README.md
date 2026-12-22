@@ -38,6 +38,8 @@ md.use(wikirefs_plugin, options);
 md.render('[[wikilink]]');
 ```
 
+markdown-it's `html` option decides what raw HTML in the markdown is. With the default `html: false`, raw HTML is text, so refs beside it or inside it render: a `[[ref]]` on the line below a lone `<tag>`, between `<div>` lines, or inside a tag's attribute. With `html: true`, markdown-it reads raw HTML as HTML, so a ref inside an HTML block or inside a tag does not render.
+
 Require style imports work as well:
 
 ```js
