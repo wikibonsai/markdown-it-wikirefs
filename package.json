@@ -1,8 +1,8 @@
 {
   "name": "@wikibonsai/markdown-it-wikirefs",
-  "version": "0.0.9",
+  "version": "0.1.0",
   "description": "markdown-it plugin to add wikirefs (including [[wikilinks]])",
-  "license": "GPL-3.0",
+  "license": "MIT",
   "author": {
     "name": "manunamz",
     "email": "manunamz@pm.me"
@@ -37,9 +37,9 @@
     "@wikibonsai/kernel-contract": "portal:../../base/kernel-contract"
   },
   "dependencies": {
-    "@wikibonsai/kernel-contract": "^0.0.1",
-    "@wikibonsai/twine-utils": "^0.0.0",
-    "@wikibonsai/wikirefs": "^0.0.14",
+    "@wikibonsai/kernel-contract": "^0.1.0",
+    "@wikibonsai/twine-utils": "^0.1.0",
+    "@wikibonsai/wikirefs": "^0.1.0",
     "defu": "^6.1.7"
   },
   "peerDependencies": {
