@@ -36,3 +36,4 @@ releases/
 out/
 
 #! /soil-deps
+yarn-error.log
